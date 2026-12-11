@@ -1,0 +1,21 @@
+{
+  "hash": "658a9bc0",
+  "configHash": "632592df",
+  "lockfileHash": "c2d71e89",
+  "browserHash": "74009d31",
+  "optimized": {
+    "@angular-architects/native-federation": {
+      "src": "../../../../../../node_modules/@angular-architects/native-federation/src/index.js",
+      "file": "@angular-architects_native-federation.js",
+      "fileHash": "a5d5a3b5",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "26b36efd",
+      "needsInterop": true
+    }
+  },
+  "chunks": {}
+}

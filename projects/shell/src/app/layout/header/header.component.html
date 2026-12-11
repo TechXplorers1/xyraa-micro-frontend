@@ -1,0 +1,223 @@
+<!-- ===== SITE HEADER — Exact replica of xyraa-premium-reimagined ===== -->
+<div class="site-header-container" [class.is-at-top]="isAtTop()" [class.is-scrolled]="!isAtTop()">
+
+  <!-- Announcement Bar -->
+  <div class="announcement" [class.is-hidden]="!isAtTop()">
+    Complimentary discreet delivery on orders over ₦30,000
+  </div>
+
+  <!-- Sticky Main Header -->
+  <header class="sticky-header" [class.is-stuck]="!isAtTop()">
+
+    <!-- Main Header Row -->
+    <div class="header-main wrap">
+
+      <!-- Mobile burger (left of logo) -->
+      <button type="button" class="mobile-menu" (click)="toggleMobileMenu()" [attr.aria-label]="mobileMenuOpen() ? 'Close menu' : 'Open menu'">
+        @if (mobileMenuOpen()) {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        }
+      </button>
+
+      <!-- Brand / Logo -->
+      <a routerLink="/" class="brand" aria-label="XYRAA Home">
+        <img src="assets/xyraa-logo.png" alt="XYRAA — Live well. Go Far." class="brand-logo" width="1024" height="621" />
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-wrap" #searchWrap>
+        <form (ngSubmit)="handleSearch($event)" role="search" class="search-form">
+          <button type="submit" class="search-submit-icon-btn" aria-label="Search XYRAA products" title="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <input
+            type="search"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+            (focus)="onSearchFocus()"
+            (keydown)="onSearchKeydown($event)"
+            placeholder="Search products, categories..."
+            aria-label="Search products"
+            autocomplete="off"
+          />
+          @if (searchQuery()) {
+            <button type="button" class="header-search-clear-btn" (click)="clearSearch()" aria-label="Clear search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          }
+        </form>
+
+        <!-- Search Dropdown -->
+        @if (searchOpen() && searchQuery().trim()) {
+          <div class="search-results-dropdown" role="listbox">
+            @if (searchResults().length > 0) {
+              <div class="search-dropdown-header">
+                <span>Products ({{ searchResults().length }})</span>
+                <span class="search-dropdown-hint">Press Enter to view catalog</span>
+              </div>
+              <div class="search-dropdown-list">
+                @for (p of searchResults().slice(0, 5); track p.slug) {
+                  <a [routerLink]="['/product', p.slug]" class="search-dropdown-item" (click)="clearSearch()">
+                    <img class="search-dropdown-thumb" [src]="productImage(p)" [alt]="p.name" />
+                    <div class="search-dropdown-info">
+                      <span class="search-dropdown-cat">{{ p.category }}</span>
+                      <strong class="search-dropdown-name">{{ p.name }}</strong>
+                      <span class="search-dropdown-desc">{{ p.descriptor }}</span>
+                    </div>
+                    <span class="search-dropdown-price">{{ money(p.price) }}</span>
+                  </a>
+                }
+              </div>
+              <div class="search-dropdown-footer">
+                <button type="button" class="search-dropdown-footer-btn" (click)="handleSearch($event)">
+                  View all {{ searchResults().length }} results for "{{ searchQuery().trim() }}" →
+                </button>
+              </div>
+            } @else {
+              <div class="search-dropdown-empty">
+                <p>No products found for "{{ searchQuery().trim() }}"</p>
+                <button type="button" class="search-dropdown-empty-btn" (click)="handleSearch($event)">
+                  Search full catalog →
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+
+        <!-- Account (Authenticated) -->
+        @if (authService.isLoggedIn()) {
+          <div class="header-account-wrap" (mouseenter)="userMenuOpen.set(true)" (mouseleave)="userMenuOpen.set(false)">
+            <a [routerLink]="authService.isAdmin() ? '/admin' : '/account'" class="header-action-item header-action-item-auth">
+              <div class="header-action-icon-wrap">
+                @if (authService.isAdmin()) {
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                } @else {
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                }
+                <span class="header-account-dot"></span>
+              </div>
+              <span class="header-action-label" style="font-weight:700;color:#5F0819;">
+                {{ authService.isAdmin() ? 'Admin' : authService.getUser()?.name?.split(' ')[0] }}
+              </span>
+            </a>
+
+            @if (userMenuOpen()) {
+              <div class="header-account-dropdown">
+                <div class="header-account-dropdown-head">
+                  <div class="header-account-avatar">{{ (authService.getUser()?.name || 'U').slice(0,2).toUpperCase() }}</div>
+                  <div class="header-account-user-meta">
+                    <strong class="header-account-user-name">{{ authService.getUser()?.name }}</strong>
+                    <span class="header-account-user-email">{{ authService.getUser()?.email }}</span>
+                    <span class="header-account-role-tag" [class.is-admin]="authService.isAdmin()">
+                      {{ authService.isAdmin() ? 'Administrator' : 'Privé Member' }}
+                    </span>
+                  </div>
+                </div>
+                <div class="header-account-dropdown-body">
+                  @if (authService.isAdmin()) {
+                    <a routerLink="/admin" class="header-account-dropdown-link is-primary" (click)="closeMenus()">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <span>Admin Dashboard</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="margin-left:auto"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                  } @else {
+                    <a routerLink="/account" class="header-account-dropdown-link is-primary" (click)="closeMenus()">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                      <span>User Dashboard</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="margin-left:auto"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                    <a routerLink="/account" [queryParams]="{tab:'my-orders'}" class="header-account-dropdown-link" (click)="closeMenus()">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                      <span>My Orders</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="margin-left:auto"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                    <a routerLink="/account" [queryParams]="{tab:'wishlist'}" class="header-account-dropdown-link" (click)="closeMenus()">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      <span>Wishlist</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" style="margin-left:auto"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                  }
+                  <button type="button" class="header-account-dropdown-link is-logout" (click)="logout()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+        } @else {
+          <!-- Account (Guest) -->
+          <a routerLink="/login" class="header-action-item" aria-label="Account Login">
+            <div class="header-action-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="header-action-icon"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            </div>
+            <span class="header-action-label">Account</span>
+          </a>
+        }
+
+        <!-- Become a Partner -->
+        <a routerLink="/partner" class="header-action-item" aria-label="Become a Partner">
+          <div class="header-action-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="header-action-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="header-action-label">Become a Partner</span>
+        </a>
+
+        <!-- Cart -->
+        <a routerLink="/cart" class="header-action-item cart-action-item" [attr.aria-label]="'Cart with ' + cartCount() + ' items'">
+          <div class="header-action-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="header-action-icon"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            @if (cartCount() > 0) {
+              <span class="cart-badge-count">{{ cartCount() }}</span>
+            }
+          </div>
+          <span class="header-action-label">Cart</span>
+        </a>
+
+      </div>
+    </div><!-- /header-main -->
+
+    <!-- Second Nav Row (slide-away on scroll) -->
+    <div class="nav-row"
+         [class.nav-scrolled-visible]="!isAtTop() && navVisible()"
+         [class.nav-hidden]="!isAtTop() && !navVisible()"
+         [class.nav-open]="mobileMenuOpen()">
+      <nav class="wrap" aria-label="Category navigation">
+        <!-- Shop All -->
+        <a routerLink="/shop" (click)="closeMenus()">Shop All</a>
+        <a routerLink="/shop" [queryParams]="{sort:'bestselling'}" (click)="closeMenus()">Deals</a>
+        <a routerLink="/shop" [queryParams]="{sort:'newest'}" (click)="closeMenus()">New Arrivals</a>
+        <a routerLink="/shop" [queryParams]="{sort:'bestselling'}" (click)="closeMenus()">Best Sellers</a>
+        <a routerLink="/" fragment="wholesale" (click)="handleWholesaleClick($event)">Wholesale</a>
+        <a routerLink="/request-a-quote" (click)="closeMenus()" style="font-weight:700;color:#5F0819;">Request a Quote</a>
+        <span class="nav-delivery-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect width="7" height="7" x="14" y="10" rx="1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          Nationwide Delivery
+        </span>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<!-- Spacer to prevent layout jump when nav is sticky -->
+<div class="site-header-spacer" aria-hidden="true"></div>
+
+<!-- Floating Actions (back to top + WhatsApp) -->
+<div class="floating" role="complementary" aria-label="Floating quick actions">
+  <button type="button" class="floating-btn floating-back-to-top" [class.is-visible]="showBackToTop()" [class.is-hidden]="!showBackToTop()" (click)="scrollToTop()" aria-label="Back to top" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="floating-icon"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <a href="https://wa.me/2348000000000" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp-btn" aria-label="Chat with XYRAA on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>

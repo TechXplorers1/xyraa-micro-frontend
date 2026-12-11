@@ -1,0 +1,120 @@
+﻿<div>
+  <div class="partner-hero">
+    <div class="wrap partner-hero-grid">
+      <div class="partner-hero-copy">
+        <span class="partner-badge"><span></span> Partner programme</span>
+        <h1>Become a XYRAA Partner</h1>
+        <h2>Grow your business with premium intimate wellness.</h2>
+        <p>Join our nationwide distributor network and bring trusted, discreet care to your community.</p>
+        <div class="partner-trust">
+          <span>✓ Premium product portfolio</span><span>✓ Reliable product supply</span><span>✓ Dedicated support</span>
+        </div>
+        <div class="partner-actions">
+          <a href="#apply" class="btn btn-primary btn-lg">Apply for Partnership</a>
+          <a routerLink="/about" class="btn btn-outline btn-lg">About XYRAA</a>
+        </div>
+      </div>
+      <div class="partner-hero-visual">
+        <img src="assets/xyraa-hero.jpg" alt="XYRAA products for commercial distribution" />
+        <div class="partner-visual-caption"><span>B2B OPPORTUNITY</span><strong>Commercial Distribution</strong><small>Build a category that customers trust.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-pad" style="background:var(--xyraa-cream);">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <span class="eyebrow">Why partner with us</span>
+        <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;margin-top:0.5rem;">Partner Benefits</h2>
+      </div>
+      <div class="feature-grid">
+        @for (b of benefits; track b.title) {
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>{{ b.title }}</h3>
+            <p>{{ b.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section-pad">
+    <div class="wrap" style="max-width:640px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:2.5rem;">
+        <span class="eyebrow">Get started</span>
+        <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:600;margin-top:0.5rem;">Distributor Application</h2>
+        <p style="color:var(--muted-foreground);margin-top:0.5rem;">Complete the form below and our team will respond within 2 business days.</p>
+      </div>
+      @if (!submitted()) {
+        <form (ngSubmit)="handleSubmit($event)" style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input class="input" type="text" [(ngModel)]="form.company" name="company" required placeholder="Your business name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Name</label>
+              <input class="input" type="text" [(ngModel)]="form.name" name="name" required placeholder="Full name" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="input" type="email" [(ngModel)]="form.email" name="email" required placeholder="business@email.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input class="input" type="tel" [(ngModel)]="form.phone" name="phone" placeholder="+234 800 000 0000" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">State</label>
+              <select class="input" [(ngModel)]="form.state" name="state">
+                <option value="">Select state</option>
+                @for (s of states; track s) { <option [value]="s">{{ s }}</option> }
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Type</label>
+              <select class="input" [(ngModel)]="form.type" name="type">
+                <option value="">Select type</option>
+                <option value="pharmacy">Pharmacy</option>
+                <option value="retail">Retail Store</option>
+                <option value="online">Online Shop</option>
+                <option value="distributor">Distributor/Wholesaler</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tell us about your business</label>
+            <textarea class="input" rows="4" [(ngModel)]="form.message" name="message" placeholder="Brief description of your business and distribution reach…" style="resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="submitting()">
+            {{ submitting() ? 'Submitting…' : 'Submit Application' }}
+          </button>
+        </form>
+      } @else {
+        <div style="text-align:center;padding:3rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);">
+          <div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:0.5rem;">Application received!</h3>
+          <p style="color:var(--muted-foreground);">Our partnership team will contact you within 2 business days. Welcome to the XYRAA family!</p>
+        </div>
+      }
+    </div>
+  </section>
+  <section class="partner-bottom-cta">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--xyraa-gold);">Commercial inquiries</span>
+      <h2>Ready to grow with XYRAA?</h2>
+      <p>Our partnership team is ready to help you build a profitable intimate wellness category.</p>
+      <a href="#apply" class="btn btn-primary btn-lg">Start Your Application</a>
+    </div>
+  </section>
+</div>

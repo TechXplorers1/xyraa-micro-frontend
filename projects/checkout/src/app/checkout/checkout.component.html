@@ -1,0 +1,249 @@
+<div class="site-shell commerce-page min-h-screen">
+  <main class="wrap checkout-page">
+    <div class="checkout-head">
+      <span class="eyebrow">Secure Checkout</span>
+      <h1>
+        @if (step() === 1) { Customer Information }
+        @else if (step() === 2) { Discreet Delivery Address }
+        @else { Payment Method }
+      </h1>
+
+      <div class="checkout-progress">
+        <div [class.active]="step() >= 1">
+          <span>@if (step() > 1) { ✓ } @else { 1 }</span>
+          <strong>Customer</strong>
+        </div>
+        <div [class.active]="step() >= 2">
+          <span>@if (step() > 2) { ✓ } @else { 2 }</span>
+          <strong>Address</strong>
+        </div>
+        <div [class.active]="step() >= 3">
+          <span>3</span>
+          <strong>Payment</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Main Checkout Form Section -->
+      <section class="checkout-form">
+        <!-- Step 1: Customer Info -->
+        @if (step() === 1) {
+          <form (submit)="$event.preventDefault(); setStep(2)">
+            <h2>Customer Information</h2>
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" required [(ngModel)]="form.fullName" name="fullName" placeholder="Jane Doe" class="input" />
+            </div>
+            <div class="form-group">
+              <label>Email address</label>
+              <input type="email" required [(ngModel)]="form.email" name="email" placeholder="customer@xyraa.com" class="input" />
+            </div>
+            <div class="form-group">
+              <label>Phone number</label>
+              <input type="tel" required [(ngModel)]="form.phone" name="phone" placeholder="+234 801 234 5678" class="input" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Continue to Address
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <a routerLink="/cart" class="btn btn-ghost">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to cart
+              </a>
+            </div>
+          </form>
+        }
+
+        <!-- Step 2: Delivery Address -->
+        @if (step() === 2) {
+          <form (submit)="$event.preventDefault(); setStep(3)">
+            <h2>Discreet Delivery Address</h2>
+            <div class="form-group">
+              <label>Street address</label>
+              <input type="text" required [(ngModel)]="form.street" name="street" placeholder="14 Admiralty Way, Lekki Phase 1" class="input" />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" required [(ngModel)]="form.city" name="city" placeholder="Lagos" class="input" />
+              </div>
+              <div class="form-group">
+                <label>State</label>
+                <select [(ngModel)]="form.state" name="state" class="input">
+                  @for (s of states; track s) {
+                    <option [value]="s">{{ s }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Country</label>
+                <input type="text" readonly [(ngModel)]="form.country" name="country" class="input" style="background:var(--muted);color:var(--muted-foreground);" />
+              </div>
+              <div class="form-group">
+                <label>Postal code</label>
+                <input type="text" required [(ngModel)]="form.postalCode" name="postalCode" placeholder="101233" class="input" />
+              </div>
+            </div>
+
+            <div class="discreet-callout">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span><strong>100% Discreet Packaging:</strong> Plain unmarked shipping carton. No brand or product labels on exterior packaging.</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Continue to Payment
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost" (click)="setStep(1)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+              </button>
+            </div>
+          </form>
+        }
+
+        <!-- Step 3: Payment Options -->
+        @if (step() === 3 && !cardForm()) {
+          <div>
+            <h2>Select Payment Method</h2>
+            <div class="payment-options">
+              <label class="payment-option" [class.selected]="paymentMethod() === 'card'" (click)="selectPayment('card')">
+                <input type="radio" name="paymentMethod" value="card" [checked]="paymentMethod() === 'card'" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                <div>
+                  <strong>Card Payment (Instant)</strong>
+                  <small>Debit or credit card (Visa, Mastercard, Verve)</small>
+                </div>
+              </label>
+
+              <label class="payment-option" [class.selected]="paymentMethod() === 'bank'" (click)="selectPayment('bank')">
+                <input type="radio" name="paymentMethod" value="bank" [checked]="paymentMethod() === 'bank'" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 2 2 7h20z"/></svg>
+                <div>
+                  <strong>Direct Bank Transfer</strong>
+                  <small>Transfer directly to XYRAA Corporate Escrow Account</small>
+                </div>
+              </label>
+            </div>
+
+            <p class="secure-note">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Your payment is processed through a secure 256-bit encrypted connection.
+            </p>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary btn-lg" (click)="paymentMethod() === 'card' ? openCardForm() : finishOrder()">
+                @if (paymentMethod() === 'card') {
+                  Proceed to Card Payment
+                } @else {
+                  Confirm Booking &amp; Place Order
+                }
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost" (click)="setStep(2)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- Step 3: Card Payment Authorization Modal/Form -->
+        @if (step() === 3 && cardForm()) {
+          <form (submit)="$event.preventDefault(); finishOrder()" class="card-payment-form">
+            <div class="card-payment-header">
+              <span class="eyebrow">Encrypted Gateway</span>
+              <h2>Card Payment Authorization</h2>
+              <p>Enter your card details to book and finalize your order.</p>
+            </div>
+
+            <div class="form-group">
+              <label>Cardholder name</label>
+              <input type="text" required [(ngModel)]="form.fullName" name="cardName" class="input" />
+            </div>
+
+            <div class="form-group">
+              <label>Card number</label>
+              <input type="text" required [(ngModel)]="form.cardNumber" name="cardNum" placeholder="5399 •••• •••• 8812" class="input" />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Expiry date</label>
+                <input type="text" required [(ngModel)]="form.cardExpiry" name="exp" placeholder="MM / YY" class="input" />
+              </div>
+              <div class="form-group">
+                <label>CVV Security Code</label>
+                <input type="password" required [(ngModel)]="form.cardCvv" name="cvv" placeholder="•••" maxlength="4" class="input" />
+              </div>
+            </div>
+
+            <div class="charge-banner">
+              <span class="charge-label">Amount to Charge</span>
+              <span class="charge-amount">{{ money(subtotal) }}</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="submitting()">
+                @if (submitting()) {
+                  Processing...
+                } @else {
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Authorize &amp; Pay {{ money(subtotal) }}
+                }
+              </button>
+              <button type="button" class="btn btn-ghost" (click)="closeCardForm()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+              </button>
+            </div>
+          </form>
+        }
+      </section>
+
+      <!-- Sticky Order Summary Aside -->
+      <aside class="checkout-summary">
+        <h2>Order Summary</h2>
+        <div class="checkout-items-list">
+          @for (item of items; track item.slug) {
+            <div class="checkout-item-row">
+              <img [src]="getItemImage(item)" [alt]="item.name" class="checkout-item-thumb" />
+              <div class="checkout-item-meta">
+                <strong class="checkout-item-title">{{ item.name }}</strong>
+                <small class="checkout-item-qty">Quantity {{ item.qty }}</small>
+              </div>
+              <strong class="checkout-item-price">{{ money(item.price * item.qty) }}</strong>
+            </div>
+          }
+        </div>
+
+        <dl class="checkout-cost-breakdown">
+          <div>
+            <dt>Subtotal</dt>
+            <dd>{{ money(subtotal) }}</dd>
+          </div>
+          <div>
+            <dt>Discreet Packaging &amp; Handling</dt>
+            <dd style="color:#16a34a;font-weight:700;">Complimentary (Free)</dd>
+          </div>
+          <div>
+            <dt>Standard Nationwide Delivery</dt>
+            <dd style="color:#16a34a;font-weight:700;">Complimentary</dd>
+          </div>
+          <div class="checkout-cost-total">
+            <dt>Total Amount</dt>
+            <dd>{{ money(subtotal) }}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,8 @@
+{
+  "admin-shop": "http://localhost:4210/remoteEntry.json",
+  "admin-sales": "http://localhost:4211/remoteEntry.json",
+  "admin-cms": "http://localhost:4212/remoteEntry.json",
+  "admin-analytics": "http://localhost:4213/remoteEntry.json",
+  "admin-users": "http://localhost:4214/remoteEntry.json",
+  "admin-crm": "http://localhost:4215/remoteEntry.json"
+}

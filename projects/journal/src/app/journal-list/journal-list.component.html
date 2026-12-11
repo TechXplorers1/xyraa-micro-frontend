@@ -1,0 +1,141 @@
+<div class="journal-page-main">
+
+  <!-- Hero -->
+  <div class="journal-editorial-hero">
+    <div class="wrap journal-editorial-hero-grid">
+      <div class="journal-editorial-copy">
+        <span class="eyebrow">Wellness insights</span>
+        <h1>The XYRAA Journal</h1>
+        <p class="journal-hero-subtitle">A considered space for intimate wellness, personal care and living with confidence.</p>
+        <p class="journal-hero-description">Expert perspectives, practical guides and honest conversations designed to help you feel informed, comfortable and fully yourself.</p>
+        <div class="journal-hero-trust">
+          <span>✓ Evidence-led</span><span>✓ Expert authored</span><span>✓ Private by design</span>
+        </div>
+      </div>
+      <div class="journal-editorial-media">
+        <img src="assets/xyraa-wellness.jpg" alt="A calm XYRAA wellness ritual" />
+        <span>Thoughtful care, beautifully considered.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-block:50px 80px;">
+
+    <!-- Featured Article -->
+    @if (featured()) {
+      <div class="journal-featured-section">
+        <div class="journal-section-header">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--xyraa-gold,#C4973A);">Featured article</span>
+          <h2>Editor's Pick</h2>
+        </div>
+        <a [routerLink]="['/journal', featured()!.slug]" class="journal-featured-card">
+          <div class="journal-featured-media">
+            <img [src]="featured()!.image || 'assets/xyraa-wellness.jpg'" [alt]="featured()!.title" class="journal-featured-image" loading="lazy" />
+            <span class="journal-category-badge">{{ featured()!.category }}</span>
+          </div>
+          <div class="journal-featured-content">
+            <div class="journal-article-meta-row">
+              <span>{{ formatDate(featured()!.date) }}</span>
+              <span>·</span>
+              <span>{{ featured()!.readTime }} min read</span>
+            </div>
+            <h2 class="journal-featured-title">{{ featured()!.title }}</h2>
+            <p class="journal-featured-excerpt">{{ featured()!.excerpt }}</p>
+            <div class="journal-author-row">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:34px;height:34px;border-radius:50%;background:#5F0819;color:#FAF7F2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">
+                  {{ featured()!.author.charAt(0) }}
+                </div>
+                <div>
+                  <span style="display:block;font-size:13px;font-weight:600;color:var(--foreground);">{{ featured()!.author }}</span>
+                  <span style="font-size:11px;color:var(--muted-foreground);">Wellness contributor</span>
+                </div>
+              </div>
+              <span class="journal-read-link">
+                Read article
+                <svg xmlns="http://www.w3.org/2000/svg" class="journal-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+
+    <!-- Filter + Search -->
+    <div class="journal-filter-section">
+      <div class="journal-filter-bar">
+        <div class="journal-category-pills">
+          @for (cat of categoryOptions; track cat) {
+            <button
+              type="button"
+              class="journal-filter-pill"
+              [class.is-active]="activeCategory() === cat"
+              (click)="setCategory(cat)"
+            >{{ cat }}</button>
+          }
+        </div>
+        <div style="position:relative;min-width:220px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted-foreground);pointer-events:none;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input
+            type="search"
+            [value]="searchQ()"
+            (input)="onSearch($event)"
+            placeholder="Search articles..."
+            style="width:100%;height:40px;padding:8px 14px 8px 36px;border-radius:9999px;border:1px solid var(--border);background:var(--card);font-size:12px;color:var(--foreground);outline:none;transition:border-color .2s ease;font-family:var(--font-sans);"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Article Cards Grid -->
+    @if (visibleArticles().length > 0) {
+      <div class="journal-cards-grid">
+        @for (a of visibleArticles(); track a.slug) {
+          <a [routerLink]="['/journal', a.slug]" class="journal-card">
+            <div class="journal-card-media">
+              <img [src]="a.image || 'assets/xyraa-wellness.jpg'" [alt]="a.title" class="journal-card-image" loading="lazy" />
+              <span class="journal-card-category-badge">{{ a.category }}</span>
+            </div>
+            <div class="journal-card-body">
+              <div class="journal-card-meta">
+                <span>{{ formatDate(a.date) }}</span>
+                <span>·</span>
+                <span>{{ a.readTime }} min read</span>
+              </div>
+              <h3 class="journal-card-title">{{ a.title }}</h3>
+              <p class="journal-card-excerpt">{{ a.excerpt }}</p>
+              <div class="journal-card-footer">
+                <span class="journal-card-author">By {{ a.author }}</span>
+                <span class="journal-card-cta">
+                  Read
+                  <svg xmlns="http://www.w3.org/2000/svg" class="journal-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="journal-empty-state">
+        <p style="font-size:16px;font-weight:600;margin-bottom:6px;">No articles found</p>
+        <p style="font-size:13px;color:var(--muted-foreground);margin-bottom:16px;">Try a different category or search term.</p>
+        <button type="button" class="journal-reset-btn" (click)="resetFilters()">Clear filters</button>
+      </div>
+    }
+
+    <!-- Mission Box -->
+    <div class="journal-mission-strip">
+      <div class="journal-mission-box">
+        <span class="eyebrow">Our editorial promise</span>
+        <h3>Education rooted in care.</h3>
+        <p>Every article published in the XYRAA Journal is written by healthcare professionals and wellness educators — because your well-being deserves expert guidance.</p>
+        <div class="journal-mission-badges">
+          <span>Expert authored</span>
+          <span>Evidence-based</span>
+          <span>Culturally informed</span>
+          <span>Privacy-centred</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

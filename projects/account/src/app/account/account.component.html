@@ -1,0 +1,389 @@
+<div>
+  <!-- Account Header -->
+  <div style="background:var(--card);border-bottom:1px solid var(--border);padding:40px 0 36px;">
+    <div class="wrap">
+      @if (auth.getUser(); as user) {
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div style="width:64px;height:64px;border-radius:50%;background:#5F0819;color:#FAF7F2;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;box-shadow:0 2px 6px rgba(95,8,25,0.2);">
+            {{ user.name.slice(0,2).toUpperCase() }}
+          </div>
+          <div>
+            <span class="eyebrow">Member Dashboard</span>
+            <h1 style="font:32px var(--font-display);margin:6px 0 4px;color:var(--foreground);">{{ user.name }}</h1>
+            <p style="color:var(--muted-foreground);font-size:13px;">
+              {{ user.email }}
+              &nbsp;·&nbsp;
+              <span style="color:#5F0819;font-weight:700;text-transform:capitalize;">{{ user.role === 'admin' ? 'Administrator' : 'Privé Member' }}</span>
+            </p>
+          </div>
+        </div>
+      } @else {
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div style="width:64px;height:64px;border-radius:50%;background:#5F0819;color:#FAF7F2;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;box-shadow:0 2px 6px rgba(95,8,25,0.2);">
+            XY
+          </div>
+          <div>
+            <span class="eyebrow">Member Dashboard</span>
+            <h1 style="font:32px var(--font-display);margin:6px 0 4px;color:var(--foreground);">Guest Member</h1>
+            <p style="color:var(--muted-foreground);font-size:13px;">
+              <a routerLink="/login" style="color:#5F0819;font-weight:700;text-decoration:underline;">Sign in to your account</a>
+              &nbsp;·&nbsp;
+              <span>Browsing local session</span>
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Account Body -->
+  <div class="wrap" style="padding-block:40px 80px;">
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;">
+
+      <!-- Sidebar Navigation -->
+      <aside style="position:sticky;top:140px;">
+        <nav style="display:flex;flex-direction:column;gap:6px;">
+          @for (item of navItems; track item.id) {
+            <button
+              type="button"
+              (click)="activeTab.set(item.id)"
+              style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;border:0;font-family:var(--font-sans);font-size:13px;cursor:pointer;text-align:left;width:100%;transition:all .15s ease;"
+              [style.background]="activeTab() === item.id ? '#5F0819' : 'transparent'"
+              [style.color]="activeTab() === item.id ? '#FAF7F2' : 'var(--foreground)'"
+              [style.fontWeight]="activeTab() === item.id ? '700' : '500'"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                @if (item.id === 'orders') { <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/> }
+                @if (item.id === 'wishlist') { <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/> }
+                @if (item.id === 'quotes') { <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/> }
+                @if (item.id === 'profile') { <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/> }
+                @if (item.id === 'settings') { <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/> }
+              </svg>
+              {{ item.label }}
+            </button>
+          }
+
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"></div>
+          <button
+            type="button"
+            (click)="auth.logout()"
+            style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;border:0;font-family:var(--font-sans);font-size:13px;font-weight:600;cursor:pointer;text-align:left;width:100%;background:transparent;color:#5F0819;transition:background .15s ease;"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            Sign out
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main>
+
+        <!-- ================= ORDERS TAB ================= -->
+        @if (activeTab() === 'orders') {
+          <div>
+            <div class="section-heading" style="margin-bottom:24px;">
+              <div>
+                <span class="eyebrow">Purchase History</span>
+                <h2 style="font:28px var(--font-display);margin-top:4px;">My Orders</h2>
+              </div>
+              <a routerLink="/shop" class="btn btn-ghost" style="font-size:12px;color:#5F0819;font-weight:700;">Continue shopping →</a>
+            </div>
+
+            @if (orders().length > 0) {
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                @for (o of orders(); track o.id) {
+                  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto auto auto;gap:20px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                    <div style="width:48px;height:48px;border-radius:10px;background:rgba(95,8,25,0.07);display:flex;align-items:center;justify-content:center;color:#5F0819;border:1px solid rgba(95,8,25,0.1);">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size:15px;font-weight:700;font-family:var(--font-display);color:var(--foreground);">{{ o.id }}</div>
+                      <div style="font-size:12px;color:var(--muted-foreground);margin-top:2px;">
+                        {{ o.date }} · {{ o.product || (o.items?.length ? (o.items!.length + ' items') : 'Intimate Wellness Order') }}
+                      </div>
+                      @if (o.trackingNumber) {
+                        <div style="font-size:11px;color:var(--primary);margin-top:2px;font-family:monospace;">
+                          Tracking: {{ o.trackingNumber }}
+                        </div>
+                      }
+                    </div>
+                    <div style="font-size:16px;font-weight:700;color:#5F0819;font-family:var(--font-display);">
+                      {{ money(o.total) }}
+                    </div>
+                    <span [style.background]="o.status === 'Delivered' ? 'rgba(22,163,74,.1)' : o.status === 'Processing' ? 'rgba(234,179,8,.1)' : 'rgba(95,8,25,.1)'"
+                          [style.color]="o.status === 'Delivered' ? '#16a34a' : o.status === 'Processing' ? '#ca8a04' : '#5F0819'"
+                          style="font-size:11px;font-weight:700;padding:4px 12px;border-radius:9999px;white-space:nowrap;">
+                      {{ o.status }}
+                    </span>
+                    <button type="button" (click)="openOrderModal(o)" style="font-size:12px;color:#5F0819;background:transparent;border:1px solid rgba(95,8,25,.25);padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;font-family:var(--font-sans);transition:all .15s ease;">
+                      View Details
+                    </button>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div style="text-align:center;padding:70px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;color:var(--muted-foreground);"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <h3 style="font:24px var(--font-display);margin-bottom:8px;">No orders yet</h3>
+                <p style="color:var(--muted-foreground);margin-bottom:20px;">Your orders will appear here once you place a purchase.</p>
+                <a routerLink="/shop" class="btn btn-primary">Start shopping</a>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- ================= WISHLIST TAB ================= -->
+        @if (activeTab() === 'wishlist') {
+          <div>
+            <div class="section-heading" style="margin-bottom:24px;">
+              <div>
+                <span class="eyebrow">Saved Items</span>
+                <h2 style="font:28px var(--font-display);margin-top:4px;">My Wishlist</h2>
+              </div>
+              <span style="font-size:13px;color:var(--muted-foreground);">{{ wishlist.getItems().length }} saved</span>
+            </div>
+
+            @if (wishlist.getItems().length === 0) {
+              <div style="text-align:center;padding:70px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;color:var(--muted-foreground);"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <h3 style="font:24px var(--font-display);margin-bottom:8px;">Your wishlist is empty</h3>
+                <p style="color:var(--muted-foreground);margin-bottom:20px;">Explore the XYRAA collection and save items for later.</p>
+                <a routerLink="/shop" class="btn btn-primary">Browse Catalog</a>
+              </div>
+            } @else {
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+                @for (item of wishlist.getItems(); track item.slug) {
+                  <div class="product-card" style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+                    <div class="product-media" style="aspect-ratio:1;position:relative;background:var(--muted);">
+                      <a [routerLink]="['/product', item.slug]" style="display:block;width:100%;height:100%;">
+                        <img [src]="productImage(item)" [alt]="item.name" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                      </a>
+                    </div>
+                    <div class="product-info" style="padding:16px;">
+                      <a [routerLink]="['/product', item.slug]" style="text-decoration:none;color:inherit;">
+                        <h3 style="font-size:14px;font-weight:600;margin-bottom:12px;">{{ item.name }}</h3>
+                      </a>
+                      <div style="display:flex;gap:8px;">
+                        <a [routerLink]="['/product', item.slug]" class="btn btn-primary" style="flex:1;font-size:11px;height:36px;display:flex;align-items:center;justify-content:center;">View</a>
+                        <button type="button" class="btn btn-ghost" style="font-size:11px;height:36px;border:1px solid var(--border);" (click)="wishlist.remove(item.slug)">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <!-- ================= QUOTES TAB ================= -->
+        @if (activeTab() === 'quotes') {
+          <div>
+            <div class="section-heading" style="margin-bottom:24px;">
+              <div>
+                <span class="eyebrow">B2B &amp; Wholesale</span>
+                <h2 style="font:28px var(--font-display);margin-top:4px;">Wholesale Quote Requests</h2>
+              </div>
+              <a routerLink="/request-a-quote" class="btn btn-primary btn-sm">Request a New Quote</a>
+            </div>
+
+            @if (quotes().length > 0) {
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                @for (q of quotes(); track q.id) {
+                  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr auto auto;gap:20px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                    <div style="width:48px;height:48px;border-radius:10px;background:rgba(196,151,58,0.1);display:flex;align-items:center;justify-content:center;color:#C4973A;border:1px solid rgba(196,151,58,0.25);">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size:15px;font-weight:700;font-family:var(--font-display);color:var(--foreground);">{{ q.id }} — {{ q.company || q.customer }}</div>
+                      <div style="font-size:12px;color:var(--muted-foreground);margin-top:2px;">
+                        {{ q.date }} · {{ q.product }} ({{ q.qty }})
+                      </div>
+                      @if (q.notes) {
+                        <div style="font-size:11px;color:var(--muted-foreground);margin-top:3px;font-style:italic;">{{ q.notes }}</div>
+                      }
+                    </div>
+                    @if (q.estimatedValue) {
+                      <div style="font-size:15px;font-weight:700;color:#5F0819;font-family:var(--font-display);">
+                        {{ q.estimatedValue }}
+                      </div>
+                    } @else {
+                      <div style="font-size:12px;color:var(--muted-foreground);">Estimate pending</div>
+                    }
+                    <span [style.background]="q.status === 'Closed' ? 'rgba(22,163,74,.1)' : q.status === 'Quoted' ? 'rgba(95,8,25,.1)' : 'rgba(234,179,8,.1)'"
+                          [style.color]="q.status === 'Closed' ? '#16a34a' : q.status === 'Quoted' ? '#5F0819' : '#ca8a04'"
+                          style="font-size:11px;font-weight:700;padding:4px 12px;border-radius:9999px;white-space:nowrap;">
+                      {{ q.status }}
+                    </span>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div style="text-align:center;padding:70px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;color:var(--muted-foreground);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <h3 style="font:24px var(--font-display);margin-bottom:8px;">No quote requests yet</h3>
+                <p style="color:var(--muted-foreground);margin-bottom:20px;">Interested in commercial distribution or wholesale supply? Submit an inquiry.</p>
+                <a routerLink="/request-a-quote" class="btn btn-primary">Request a Quote</a>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- ================= PROFILE TAB ================= -->
+        @if (activeTab() === 'profile') {
+          <div>
+            <span class="eyebrow">Personal Information</span>
+            <h2 style="font:28px var(--font-display);margin:4px 0 24px;">My Profile</h2>
+
+            @if (profileSavedNotice()) {
+              <div style="background:rgba(22,163,74,.1);color:#16a34a;border:1px solid rgba(22,163,74,.2);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;display:flex;align-items:center;gap:8px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Profile settings saved successfully!
+              </div>
+            }
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:32px;max-width:640px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+              <form (submit)="$event.preventDefault(); saveProfile()">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+                  <div class="form-group">
+                    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Full Name</label>
+                    <input type="text" [(ngModel)]="profile.name" name="name" class="input" />
+                  </div>
+                  <div class="form-group">
+                    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Email Address</label>
+                    <input type="email" [(ngModel)]="profile.email" name="email" class="input" />
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+                  <div class="form-group">
+                    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Phone Number</label>
+                    <input type="tel" [(ngModel)]="profile.phone" name="phone" class="input" />
+                  </div>
+                  <div class="form-group">
+                    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Company / Affiliation</label>
+                    <input type="text" [(ngModel)]="profile.company" name="company" class="input" />
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:18px;">
+                  <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Default Street Address</label>
+                  <input type="text" [(ngModel)]="profile.street" name="street" class="input" />
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+                  <div class="form-group">
+                    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">City</label>
+                    <input type="text" [(ngModel)]="profile.city" name="city" class="input" />
+                  </div>
+                  <div class="form-group">
+                    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">State</label>
+                    <input type="text" [(ngModel)]="profile.state" name="state" class="input" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg">Save Profile Changes</button>
+              </form>
+            </div>
+          </div>
+        }
+
+        <!-- ================= SETTINGS TAB ================= -->
+        @if (activeTab() === 'settings') {
+          <div>
+            <span class="eyebrow">Preferences &amp; Privacy</span>
+            <h2 style="font:28px var(--font-display);margin:4px 0 24px;">Notification &amp; Security Settings</h2>
+
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:32px;max-width:640px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+              <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">Email &amp; SMS Communication</h3>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+                @for (pref of notificationPrefs; track pref) {
+                  <label style="display:flex;align-items:center;gap:12px;font-size:13px;cursor:pointer;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);">
+                    <input type="checkbox" checked style="width:16px;height:16px;accent-color:#5F0819;" />
+                    <span>{{ pref }}</span>
+                  </label>
+                }
+              </div>
+
+              <div style="border-top:1px solid var(--border);padding-top:20px;">
+                <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Discreet Shipping Default</h3>
+                <p style="font-size:13px;color:var(--muted-foreground);margin-bottom:16px;">
+                  All orders shipped to this profile automatically receive plain cardboard packaging with unmarked exterior labels.
+                </p>
+                <button type="button" class="btn btn-primary" (click)="saveProfile()">Save Preferences</button>
+              </div>
+            </div>
+          </div>
+        }
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ORDER DETAIL MODAL -->
+  @if (selectedOrder(); as ord) {
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;" (click)="closeOrderModal()">
+      <div style="background:var(--card);border-radius:16px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid var(--border);padding:32px;box-shadow:0 10px 40px rgba(0,0,0,0.2);" (click)="$event.stopPropagation()">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px;">
+          <div>
+            <span class="eyebrow" style="font-size:10px;">Order Details</span>
+            <h3 style="font:22px var(--font-display);margin-top:2px;color:var(--foreground);">{{ ord.id }}</h3>
+          </div>
+          <button type="button" (click)="closeOrderModal()" style="background:transparent;border:none;cursor:pointer;color:var(--muted-foreground);padding:6px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;font-size:13px;">
+          <div>
+            <span style="color:var(--muted-foreground);display:block;font-size:11px;">Order Date</span>
+            <strong>{{ ord.date }}</strong>
+          </div>
+          <div>
+            <span style="color:var(--muted-foreground);display:block;font-size:11px;">Status</span>
+            <strong style="color:#5F0819;">{{ ord.status }}</strong>
+          </div>
+          @if (ord.trackingNumber) {
+            <div>
+              <span style="color:var(--muted-foreground);display:block;font-size:11px;">Courier Tracking #</span>
+              <strong style="font-family:monospace;">{{ ord.trackingNumber }}</strong>
+            </div>
+          }
+          <div>
+            <span style="color:var(--muted-foreground);display:block;font-size:11px;">Payment</span>
+            <strong>{{ ord.payment || 'Verified (Card)' }}</strong>
+          </div>
+        </div>
+
+        <!-- Shipping address -->
+        @if (ord.shippingAddress) {
+          <div style="background:var(--muted);border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:12px;">
+            <span style="font-weight:700;display:block;margin-bottom:4px;color:var(--foreground);">Delivery Address:</span>
+            {{ ord.shippingAddress.street }}, {{ ord.shippingAddress.city }}, {{ ord.shippingAddress.state }}
+          </div>
+        }
+
+        <!-- Items list -->
+        @if (ord.items && ord.items.length > 0) {
+          <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:20px;">
+            <span style="font-weight:700;display:block;margin-bottom:12px;font-size:13px;">Items in this order:</span>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              @for (it of ord.items; track it.name) {
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>{{ it.qty || it.quantity || 1 }}x {{ it.name }}</span>
+                  <strong>{{ money(it.price || ord.total) }}</strong>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:16px;margin-bottom:24px;">
+          <span style="font-weight:700;font-size:14px;">Total Paid</span>
+          <span style="font-size:22px;font-weight:700;color:#5F0819;font-family:var(--font-display);">{{ money(ord.total) }}</span>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;" (click)="closeOrderModal()">Close</button>
+      </div>
+    </div>
+  }
+</div>

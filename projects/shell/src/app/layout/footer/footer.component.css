@@ -1,0 +1,17 @@
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid oklch(1 0 0 / 0.15);
+  color: oklch(0.72 0.015 75);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.social-icon:hover {
+  color: var(--xyraa-cream);
+  border-color: oklch(1 0 0 / 0.4);
+}

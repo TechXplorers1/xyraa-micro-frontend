@@ -1,0 +1,490 @@
+<main>
+  <!-- ===== 1. HERO ===== -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Premium intimate wellness</span>
+      <h1>
+        Confidence<br />
+        starts with<br />
+        <em>care.</em>
+      </h1>
+      <p>Discover premium intimate wellness products designed for comfort, confidence and everyday well-being.</p>
+      <div class="hero-actions">
+        <a routerLink="/shop" class="btn btn-primary btn-lg">
+          Shop now
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button type="button" (click)="scrollTo('story')" class="btn btn-outline btn-lg">Explore XYRAA</button>
+      </div>
+      <div class="trust-inline">
+        <span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          Discreet Delivery
+        </span>
+        <span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Secure Payments
+        </span>
+        <span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Premium Quality
+        </span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/xyraa-hero.jpg" alt="Premium XYRAA wellness collection arranged with burgundy silk" loading="eager" />
+      <span class="hero-note">Care, thoughtfully made.</span>
+    </div>
+  </section>
+
+  <!-- ===== 2. CATEGORY CIRCLES ===== -->
+  <section id="categories" class="section category-section wrap">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Curated Collections</span>
+        <h2>Shop by category</h2>
+        <p>Premium care designed around confidence, comfort and connection.</p>
+      </div>
+      <a routerLink="/shop" class="section-heading-link">
+        View all
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="category-circular-grid">
+      @for (cat of categories; track cat.id) {
+        <a [routerLink]="['/shop']" [queryParams]="{category: cat.id}" class="category-circle-item" [attr.aria-label]="'Shop ' + cat.name">
+          <div class="category-circle-wrapper">
+            <img [src]="cat.image" [alt]="cat.name" class="category-circle-image" loading="lazy" />
+            <span class="category-circle-ring" aria-hidden="true"></span>
+          </div>
+          <div class="category-circle-caption">
+            <span class="category-circle-name">{{ cat.name }}</span>
+            <span class="category-circle-arrow" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- ===== 3. CAMPAIGN (The XYRAA Standard) ===== -->
+  <section id="story" class="campaign wrap">
+    <div>
+      <span class="eyebrow">The XYRAA standard</span>
+      <h2>Confidence is personal.</h2>
+      <p>Intimate wellness designed with comfort, care and discretion in mind.</p>
+      <a routerLink="/shop" class="btn btn-campaign-cta">
+        Shop XYRAA
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <img src="assets/xyraa-wellness.jpg" alt="An elegant and discreet wellness ritual" loading="lazy" />
+  </section>
+
+  <!-- ===== 4. FLASH SALE (Dark Section) ===== -->
+  <section id="sale" class="dark-section">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Limited time</span>
+          <h2>Flash sale</h2>
+          <p>Premium care, thoughtfully priced for a limited time.</p>
+        </div>
+        <a routerLink="/shop" class="section-heading-link" style="color:#FAF7F2;">
+          View all
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="product-grid">
+        @for (p of flashSaleProducts(); track p.slug) {
+          <article class="product-card">
+            <div class="product-media">
+              @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+              <button type="button" class="wish" [class.is-wished]="isWished(p.slug)" (click)="toggleWish(p)" [attr.aria-label]="'Save ' + p.name">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" [attr.fill]="isWished(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <a [routerLink]="['/product', p.slug]" class="product-card-link">
+                <img [src]="productImage(p)" [alt]="p.name" class="product-card-img" loading="lazy" />
+              </a>
+            </div>
+            <div class="product-info">
+              <div class="rating">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>{{ p.rating }}</span>
+              </div>
+              <a [routerLink]="['/product', p.slug]" class="product-card-link"><h3>{{ p.name }}</h3></a>
+              <p>{{ p.descriptor }}</p>
+              <div class="price">
+                <strong>{{ money(p.price) }}</strong>
+                <del>{{ money(p.original) }}</del>
+              </div>
+              <button type="button" class="btn btn-primary add-button" (click)="addToCart(p)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Add to cart
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. WHOLESALE CALLOUT ===== -->
+  <section id="wholesale" class="wholesale">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">For business</span>
+        <h2>Grow with XYRAA.</h2>
+        <p>Premium intimate wellness products for retailers, pharmacies, hospitality businesses and distributors.</p>
+      </div>
+      <div class="wholesale-actions">
+        <a routerLink="/partner" class="btn btn-primary">Shop wholesale</a>
+        <a routerLink="/request-a-quote" class="btn btn-outline wholesale-quote-btn">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. NEW ARRIVALS ===== -->
+  <section id="arrivals" class="section wrap">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Just arrived</span>
+        <h2>New arrivals</h2>
+        <p>Discover the latest additions to the XYRAA wellness collection.</p>
+      </div>
+      <a routerLink="/shop" [queryParams]="{sort:'newest'}" class="section-heading-link">
+        View all
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="product-grid">
+      @for (p of newArrivals(); track p.slug) {
+        <article class="product-card">
+          <div class="product-media">
+            @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+            <button type="button" class="wish" [class.is-wished]="isWished(p.slug)" (click)="toggleWish(p)" [attr.aria-label]="'Save ' + p.name">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" [attr.fill]="isWished(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <a [routerLink]="['/product', p.slug]" class="product-card-link">
+              <img [src]="productImage(p)" [alt]="p.name" class="product-card-img" loading="lazy" />
+            </a>
+          </div>
+          <div class="product-info">
+            <div class="rating">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>{{ p.rating }}</span>
+            </div>
+            <a [routerLink]="['/product', p.slug]" class="product-card-link"><h3>{{ p.name }}</h3></a>
+            <p>{{ p.descriptor }}</p>
+            <div class="price">
+              <strong>{{ money(p.price) }}</strong>
+              <del>{{ money(p.original) }}</del>
+            </div>
+            <button type="button" class="btn btn-primary add-button" (click)="addToCart(p)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Add to cart
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ===== 7. BEST SELLERS CAROUSEL ===== -->
+  <section id="bestsellers" class="section muted-band bestsellers-section">
+    <div class="wrap">
+      <div class="arrows bestsellers-header-row">
+        <div class="section-heading" style="margin-bottom:0;">
+          <div>
+            <span class="eyebrow">Customer favourites</span>
+            <h2>Best sellers</h2>
+            <p>Trusted essentials designed for comfort, confidence and everyday wellness.</p>
+          </div>
+        </div>
+        <div class="bestsellers-arrows" role="group" aria-label="Best sellers carousel controls">
+          <button type="button" (click)="prevBestSeller()" [disabled]="bestSellerOffset() === 0" aria-label="Previous best seller">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button type="button" (click)="nextBestSeller()" [disabled]="bestSellerOffset() >= maxOffset" aria-label="Next best seller">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bestsellers-carousel-viewport" tabIndex="0" role="region" aria-label="Best sellers carousel">
+        <div class="bestsellers-carousel-track" [style.transform]="'translateX(calc(-1 * ' + bestSellerOffset() + ' * (var(--bestseller-card-width) + var(--bestseller-gap))))'">
+          @for (p of bestSellers(); track p.slug) {
+            <div class="bestseller-slide-item">
+              <article class="product-card">
+                <div class="product-media">
+                  @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+                  <button type="button" class="wish" [class.is-wished]="isWished(p.slug)" (click)="toggleWish(p)" [attr.aria-label]="'Save ' + p.name">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" [attr.fill]="isWished(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <a [routerLink]="['/product', p.slug]" class="product-card-link">
+                    <img [src]="productImage(p)" [alt]="p.name" class="product-card-img" loading="lazy" />
+                  </a>
+                </div>
+                <div class="product-info">
+                  <div class="rating">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>{{ p.rating }}</span>
+                  </div>
+                  <a [routerLink]="['/product', p.slug]" class="product-card-link"><h3>{{ p.name }}</h3></a>
+                  <p>{{ p.descriptor }}</p>
+                  <div class="price">
+                    <strong>{{ money(p.price) }}</strong>
+                    <del>{{ money(p.original) }}</del>
+                  </div>
+                  <button type="button" class="btn btn-primary add-button" (click)="addToCart(p)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    Add to cart
+                  </button>
+                </div>
+              </article>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. PERSONAL LUBRICANTS ===== -->
+  <section id="lubricant" class="section collection wrap">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Formulated for comfort</span>
+        <h2>Personal lubricants</h2>
+        <p>Comfort-focused formulas designed for a smoother, more confident experience.</p>
+      </div>
+      <a routerLink="/shop" [queryParams]="{category:'lubricant'}" class="section-heading-link">
+        View all
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="product-grid">
+      @for (p of lubricantProducts(); track p.slug) {
+        <article class="product-card">
+          <div class="product-media">
+            @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+            <button type="button" class="wish" [class.is-wished]="isWished(p.slug)" (click)="toggleWish(p)" [attr.aria-label]="'Save ' + p.name">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" [attr.fill]="isWished(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <a [routerLink]="['/product', p.slug]" class="product-card-link">
+              <img [src]="productImage(p)" [alt]="p.name" class="product-card-img" loading="lazy" />
+            </a>
+          </div>
+          <div class="product-info">
+            <div class="rating">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>{{ p.rating }}</span>
+            </div>
+            <a [routerLink]="['/product', p.slug]" class="product-card-link"><h3>{{ p.name }}</h3></a>
+            <p>{{ p.descriptor }}</p>
+            <div class="price">
+              <strong>{{ money(p.price) }}</strong>
+              <del>{{ money(p.original) }}</del>
+            </div>
+            <button type="button" class="btn btn-primary add-button" (click)="addToCart(p)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Add to cart
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ===== 9. PROTECTION & CONDOMS ===== -->
+  <section id="protection" class="section collection sand-band">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Everyday peace of mind</span>
+          <h2>Protection, with confidence.</h2>
+          <p>Reliable protection designed with comfort, confidence and discretion in mind.</p>
+        </div>
+        <a routerLink="/shop" [queryParams]="{category:'protection'}" class="section-heading-link">
+          View all
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="product-grid">
+        @for (p of protectionProducts(); track p.slug) {
+          <article class="product-card">
+            <div class="product-media">
+              @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+              <button type="button" class="wish" [class.is-wished]="isWished(p.slug)" (click)="toggleWish(p)" [attr.aria-label]="'Save ' + p.name">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" [attr.fill]="isWished(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <a [routerLink]="['/product', p.slug]" class="product-card-link">
+                <img [src]="productImage(p)" [alt]="p.name" class="product-card-img" loading="lazy" />
+              </a>
+            </div>
+            <div class="product-info">
+              <div class="rating">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>{{ p.rating }}</span>
+              </div>
+              <a [routerLink]="['/product', p.slug]" class="product-card-link"><h3>{{ p.name }}</h3></a>
+              <p>{{ p.descriptor }}</p>
+              <div class="price">
+                <strong>{{ money(p.price) }}</strong>
+                <del>{{ money(p.original) }}</del>
+              </div>
+              <button type="button" class="btn btn-primary add-button" (click)="addToCart(p)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Add to cart
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10. SERVICE STRIP ===== -->
+  <section class="service-strip">
+    <div class="wrap">
+      <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>
+          <strong>Discreet delivery</strong>
+          <small>Private and reliable delivery.</small>
+        </span>
+      </div>
+      <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>
+          <strong>Secure payments</strong>
+          <small>Safe and protected checkout.</small>
+        </span>
+      </div>
+      <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect width="7" height="7" x="14" y="10" rx="1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        <span>
+          <strong>Easy returns</strong>
+          <small>Simple and transparent returns.</small>
+        </span>
+      </div>
+      <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>
+          <strong>Customer support</strong>
+          <small>We're here to help.</small>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. TESTIMONIALS ===== -->
+  <section class="testimonial wrap" (mouseenter)="isPaused.set(true)" (mouseleave)="isPaused.set(false)" aria-label="Customer stories">
+    <div class="quote-mark" aria-hidden="true">“</div>
+    <span class="eyebrow">Customer stories</span>
+    <div class="testimonial-slide" [class.is-fading]="isFading()">
+      <h2>{{ testimonial.headline }}</h2>
+      <blockquote>“{{ testimonial.quote }}”</blockquote>
+      <div class="testimonial-meta">
+        <span aria-label="5 stars">★★★★★</span>
+        <strong>{{ testimonial.name }}</strong>
+        <small>Verified customer · {{ testimonial.location }}</small>
+      </div>
+    </div>
+    <div class="testimonial-controls" aria-label="Customer stories navigation">
+      <button type="button" class="testimonial-nav-btn" (click)="prevTestimonial()" aria-label="Previous customer story" title="Previous story">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" class="testimonial-nav-btn" (click)="nextTestimonial()" aria-label="Next customer story" title="Next story">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== 12. PARTNER / DISTRIBUTOR ===== -->
+  <section id="partner" class="partner">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Partnerships</span>
+        <h2>Become a XYRAA distributor.</h2>
+        <p>Partner with XYRAA and bring premium intimate wellness products to more customers across Nigeria.</p>
+        <a routerLink="/partner" class="btn btn-partner-cta">
+          Become a partner
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <ul>
+        <li>Exclusive pricing</li>
+        <li>Reliable supply</li>
+        <li>Marketing support</li>
+        <li>Dedicated partnership support</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 13. JOURNAL / EDITORIAL ===== -->
+  @if (featuredArticle()) {
+    <section class="section wrap">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">The journal</span>
+          <h2>Wellness, without the awkwardness.</h2>
+          <p>Thoughtful guidance for confident, informed everyday care.</p>
+        </div>
+        <a routerLink="/journal" class="section-heading-link">
+          View all
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="editorial-grid">
+        <!-- Featured Article -->
+        <a [routerLink]="['/journal', featuredArticle()!.slug]" class="editorial-feature" [attr.aria-label]="'Read featured story: ' + featuredArticle()!.title">
+          <img src="assets/xyraa-wellness.jpg" [alt]="featuredArticle()!.title" loading="lazy" />
+          <div>
+            <span>{{ featuredArticle()!.category }}</span>
+            <h3>{{ featuredArticle()!.title }}</h3>
+            <span class="editorial-read-link">
+              Read the story
+              <svg xmlns="http://www.w3.org/2000/svg" class="editorial-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Topic Cards -->
+        <div class="topic-grid">
+          @for (item of topicArticles(); track item.slug; let i = $index) {
+            <a [routerLink]="['/journal', item.slug]" class="topic-card-item" [attr.aria-label]="'Read article: ' + item.title">
+              <span>0{{ i + 2 }}</span>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.excerpt || 'Clear, responsible guidance for confident choices.' }}</p>
+              <svg xmlns="http://www.w3.org/2000/svg" class="editorial-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ===== 14. NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Private notes from XYRAA</span>
+        <h2>Stay in the know.</h2>
+        <p>Get wellness insights, product updates and exclusive XYRAA offers delivered discreetly to your inbox.</p>
+      </div>
+      <form (submit)="handleNewsletter($event)" class="newsletter-form">
+        <input type="email" [(ngModel)]="newsletterEmail" name="email" required placeholder="Enter your email address" aria-label="Email address" class="newsletter-input" />
+        <button type="submit" class="btn btn-primary" style="height:48px;padding-inline:28px;text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:700;">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ADD TO CART / FEEDBACK TOAST ===== -->
+  @if (notice()) {
+    <div class="toast" role="status">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <span>{{ notice() }}</span>
+    </div>
+  }
+</main>

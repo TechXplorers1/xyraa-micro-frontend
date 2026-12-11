@@ -1,0 +1,50 @@
+import { Routes } from "@angular/router";
+import { AdminShellComponent } from "./layout/admin-shell.component";
+
+export { AdminShellComponent };
+
+export const ADMIN_ROUTES: Routes = [
+  { path: "", component: AdminShellComponent },
+  { path: "overview", component: AdminShellComponent },
+  { path: "products", component: AdminShellComponent },
+  { path: "orders", component: AdminShellComponent },
+  { path: "categories", component: AdminShellComponent },
+  { path: "payments", component: AdminShellComponent },
+  { path: "promotions", component: AdminShellComponent },
+  { path: "reports", component: AdminShellComponent },
+  { path: "settings", component: AdminShellComponent },
+  { path: "customers", component: AdminShellComponent },
+  { path: "distributors", component: AdminShellComponent },
+  { path: "wholesale", component: AdminShellComponent },
+  { path: "pages", component: AdminShellComponent },
+  { path: "reviews", component: AdminShellComponent },
+  { path: "blog", component: AdminShellComponent },
+  { path: "distributor-applications", component: AdminShellComponent },
+  { path: "quote-requests", component: AdminShellComponent },
+  { path: "contact-inquiries", component: AdminShellComponent },
+  { path: "business-analytics", component: AdminShellComponent },
+  { path: "users", component: AdminShellComponent },
+  { path: "roles-permissions", component: AdminShellComponent },
+
+  // Aliases matching historical and sub-path links
+  { path: "content", redirectTo: "blog", pathMatch: "full" },
+  { path: "quotes", redirectTo: "quote-requests", pathMatch: "full" },
+  { path: "contacts", redirectTo: "contact-inquiries", pathMatch: "full" },
+  { path: "analytics", redirectTo: "business-analytics", pathMatch: "full" },
+  { path: "roles", redirectTo: "roles-permissions", pathMatch: "full" },
+  { path: "shop/products", redirectTo: "products", pathMatch: "full" },
+  { path: "shop/categories", redirectTo: "products", pathMatch: "full" },
+  { path: "shop/reviews", redirectTo: "reviews", pathMatch: "full" },
+  { path: "sales/orders", redirectTo: "orders", pathMatch: "full" },
+  { path: "sales/payments", redirectTo: "orders", pathMatch: "full" },
+  { path: "sales/promotions", redirectTo: "overview", pathMatch: "full" },
+  { path: "sales/wholesale", redirectTo: "distributor-applications", pathMatch: "full" },
+  { path: "cms/blog", redirectTo: "blog", pathMatch: "full" },
+  { path: "cms/pages", redirectTo: "pages", pathMatch: "full" },
+  { path: "crm/customers", redirectTo: "orders", pathMatch: "full" },
+  { path: "crm/distributors", redirectTo: "distributor-applications", pathMatch: "full" },
+  { path: "crm/quotes", redirectTo: "quote-requests", pathMatch: "full" },
+  { path: "crm/contacts", redirectTo: "contact-inquiries", pathMatch: "full" },
+  { path: "users/roles", redirectTo: "roles-permissions", pathMatch: "full" },
+  { path: "users/settings", redirectTo: "roles-permissions", pathMatch: "full" },
+];

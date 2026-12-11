@@ -1,0 +1,137 @@
+<div>
+  <!-- Page Header -->
+  <div style="background:var(--secondary);padding:52px 0 44px;">
+    <div class="wrap">
+      <span class="eyebrow">Our collection</span>
+      <h1 style="font-size:clamp(36px,4vw,54px);line-height:1.1;margin:12px 0 14px;">Everything for confidence,<br/>wellness &amp; connection</h1>
+      <p style="color:var(--muted-foreground);max-width:580px;font-size:16px;line-height:1.7;">
+        Explore the full XYRAA range — premium intimate wellness and personal care, delivered discreetly.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="shop-layout" style="padding-block:40px 80px;">
+
+      <!-- ===== SIDEBAR FILTERS ===== -->
+      <aside>
+        <div style="margin-bottom:32px;">
+          <h3 style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground);margin-bottom:12px;">Category</h3>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            @for (cat of categories; track cat.id) {
+              <button class="filter-btn" [class.active]="selectedCategory() === cat.id" (click)="setCategory(cat.id)">
+                <span style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+                  <span>{{ cat.label }}</span>
+                  @if (selectedCategory() === cat.id) {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  }
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div style="margin-bottom:32px;">
+          <h3 style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground);margin-bottom:12px;">Sort by</h3>
+          <select style="width:100%;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:4px;background:var(--card);font-family:var(--font-sans);font-size:13px;color:var(--foreground);cursor:pointer;outline:none;" [(ngModel)]="sortByValue" (change)="onSortChange()">
+            <option value="featured">Featured</option>
+            <option value="bestselling">Best Selling</option>
+            <option value="newest">New Arrivals</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        <!-- Trust Badges -->
+        <div style="background:var(--muted);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect width="7" height="7" x="14" y="10" rx="1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            <span>Discreet nationwide delivery</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Secure checkout always</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>NAFDAC-conscious products</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== PRODUCT GRID ===== -->
+      <main>
+        <!-- Toolbar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+          <p style="font-size:13px;color:var(--muted-foreground);">
+            <strong style="color:var(--foreground);">{{ products().length }}</strong> products
+            @if (selectedCategory() !== 'all') { in <strong style="color:#5F0819;">{{ categoryLabel(selectedCategory()) }}</strong> }
+            @if (searchQuery()) { for "<strong>{{ searchQuery() }}</strong>" }
+          </p>
+
+          <!-- Mobile Filter Toggle -->
+          <div style="display:flex;gap:10px;align-items:center;">
+            <!-- Search inline -->
+            <div style="position:relative;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted-foreground);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input
+                type="search"
+                [value]="searchQuery()"
+                (input)="onSearch($event)"
+                placeholder="Search catalog..."
+                style="height:38px;padding:0 12px 0 32px;border:1px solid var(--border);border-radius:4px;background:var(--card);font-family:var(--font-sans);font-size:13px;color:var(--foreground);width:220px;outline:none;"
+              />
+            </div>
+          </div>
+        </div>
+
+        @if (products().length > 0) {
+          <div class="product-grid">
+            @for (p of products(); track p.slug) {
+              <article class="product-card">
+                <div class="product-media">
+                  @if (p.badge) { <span class="badge">{{ p.badge }}</span> }
+                  <button type="button" class="wish" [class.is-wished]="isWished(p.slug)" (click)="toggleWish(p)" [attr.aria-label]="'Save ' + p.name">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" [attr.fill]="isWished(p.slug) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <a [routerLink]="['/product', p.slug]" class="product-card-link">
+                    <img [src]="productImage(p)" [alt]="p.name" class="product-card-img" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;" />
+                  </a>
+                </div>
+                <div class="product-info">
+                  <div class="rating">★★★★★ <span>{{ p.rating }}</span> <span style="color:var(--muted-foreground);font-size:10px;">({{ p.reviews }})</span></div>
+                  <a [routerLink]="['/product', p.slug]" class="product-card-link"><h3>{{ p.name }}</h3></a>
+                  <p>{{ p.descriptor }}</p>
+                  <div class="price">
+                    <strong>{{ money(p.price) }}</strong>
+                    <del>{{ money(p.original) }}</del>
+                  </div>
+                  <button type="button" class="btn btn-primary add-button" (click)="addToCart(p)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    Add to cart
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <div style="text-align:center;padding:80px 20px;background:var(--muted);border-radius:8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;color:var(--muted-foreground)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <h3 style="font:24px var(--font-display);margin-bottom:8px;">No products found</h3>
+            <p style="color:var(--muted-foreground);margin-bottom:20px;">Try adjusting your filters or search terms.</p>
+            <button type="button" class="btn btn-primary" (click)="resetFilters()">Clear all filters</button>
+          </div>
+        }
+      </main>
+    </div>
+  </div>
+
+  <!-- Cart notice toast -->
+  @if (notice()) {
+    <div class="notice" role="status">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      {{ notice() }}
+    </div>
+  }
+</div>

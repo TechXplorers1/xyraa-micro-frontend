@@ -1,0 +1,120 @@
+{
+  "$version": "v4",
+  "name": "admin-analytics",
+  "shared": [
+    {
+      "packageName": "@angular/common",
+      "outFileName": "_angular_common.fMRXzDNzpC-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_common"
+    },
+    {
+      "packageName": "@angular/common/http",
+      "outFileName": "_angular_common_http.RMuLRiayEt-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_common"
+    },
+    {
+      "packageName": "@angular/core",
+      "outFileName": "_angular_core.G6y9YPtahC-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_core"
+    },
+    {
+      "packageName": "@angular/core/primitives/di",
+      "outFileName": "_angular_core_primitives_di.S92HNiNvzD-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_core"
+    },
+    {
+      "packageName": "@angular/core/primitives/signals",
+      "outFileName": "_angular_core_primitives_signals.xK3Sgobwdx-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_core"
+    },
+    {
+      "packageName": "@angular/platform-browser",
+      "outFileName": "_angular_platform_browser.aOvLpX9VSt-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_platform_browser"
+    },
+    {
+      "packageName": "@angular/router",
+      "outFileName": "_angular_router.BpZ0GASel_-dev.js",
+      "requiredVersion": "^22.1.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "22.2.2",
+      "bundle": "browser-angular_router"
+    },
+    {
+      "packageName": "rxjs",
+      "outFileName": "rxjs.yg0SN6rENo-dev.js",
+      "requiredVersion": "~7.8.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "7.8.2",
+      "bundle": "browser-rxjs"
+    },
+    {
+      "packageName": "rxjs/operators",
+      "outFileName": "rxjs_operators.Ad11gkFOXZ-dev.js",
+      "requiredVersion": "~7.8.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "7.8.2",
+      "bundle": "browser-rxjs"
+    },
+    {
+      "packageName": "tslib",
+      "outFileName": "tslib.kh5JTE4xGn-dev.js",
+      "requiredVersion": "^2.3.0",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "2.8.1",
+      "bundle": "browser-tslib"
+    }
+  ],
+  "exposes": [
+    {
+      "key": "./Module",
+      "outFileName": "Module.js",
+      "dev": {
+        "entryPoint": "C:/Techxplorers/xyraa-app/xyraa-micro-frontend/projects/admin-analytics/src/app/app.routes.ts"
+      }
+    }
+  ],
+  "buildNotificationsEndpoint": "/@angular-architects/native-federation:build-notifications",
+  "chunks": {
+    "browser-angular_common": [
+      "chunk-IN3KVHZS.js"
+    ],
+    "browser-angular_core": [
+      "chunk-P4DPQC75.js",
+      "chunk-3XUPZEAD.js",
+      "chunk-75RLSLFM.js"
+    ],
+    "browser-rxjs": [
+      "chunk-A62XKP2Y.js"
+    ],
+    "mapping-or-exposed": []
+  }
+}

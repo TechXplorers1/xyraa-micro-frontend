@@ -1,0 +1,1920 @@
+<div class="admin-layout-root">
+  <!-- ====================================================
+       1. TOP NAVIGATION BAR (Deep Burgundy #3B040F)
+       ==================================================== -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-left">
+      <button type="button" class="admin-mobile-toggle" (click)="mobileSidebarOpen.update(v => !v)"
+        aria-label="Toggle navigation">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+
+      <a routerLink="/admin/overview" (click)="handleNavClick('overview')" class="admin-topbar-brand">
+        <img src="assets/xyraa-logo-light.png" alt="XYRAA" class="admin-brand-logo" />
+        <span class="admin-portal-tag">ADMIN PORTAL</span>
+      </a>
+
+      <div class="admin-store-status">
+        <span class="admin-status-dot"></span>
+        <span>Store Live · Lagos Hub Active</span>
+      </div>
+    </div>
+
+    <div class="admin-topbar-center">
+      <form (submit)="handleSearch($event)" class="admin-search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" class="admin-search-icon" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input type="text" placeholder="Search orders, SKU, customer, or quote..." [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)" class="admin-search-input" />
+      </form>
+    </div>
+
+    <div class="admin-topbar-right">
+      <a routerLink="/" target="_blank" class="admin-storefront-link" title="Open Storefront in browser">
+        <span>View Storefront</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" x2="21" y1="14" y2="3" />
+        </svg>
+      </a>
+
+      <!-- Notifications Bell -->
+      <div class="admin-notification-wrap">
+        <button type="button" class="admin-icon-btn" (click)="notificationOpen.update(v => !v)"
+          aria-label="Notifications">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="admin-badge-indicator">3</span>
+        </button>
+
+        @if (notificationOpen()) {
+        <div class="admin-dropdown-menu">
+          <div class="admin-dropdown-header">
+            <strong>Notifications</strong>
+            <span class="text-xs text-[#8C827A]">3 Unread</span>
+          </div>
+          <div class="admin-dropdown-list">
+            <div class="admin-dropdown-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+                <path d="M2 7h20" />
+              </svg>
+              <div>
+                <p style="font-size:12px;font-weight:700;margin:0 0 2px;color:#111827;">New Wholesale Inquiry</p>
+                <small style="font-size:11px;color:#8C827A;line-height:1.2;display:block;">MedPlus Pharmacy chain
+                  requested 1,000 units.</small>
+              </div>
+            </div>
+            <div class="admin-dropdown-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <div>
+                <p style="font-size:12px;font-weight:700;margin:0 0 2px;color:#111827;">Order #XY-2026-965918</p>
+                <small style="font-size:11px;color:#8C827A;line-height:1.2;display:block;">₦9,000 paid via Paystack
+                  (Discreet delivery requested).</small>
+              </div>
+            </div>
+            <div class="admin-dropdown-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="#d97706" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <div>
+                <p style="font-size:12px;font-weight:700;margin:0 0 2px;color:#111827;">Inventory Alert</p>
+                <small style="font-size:11px;color:#8C827A;line-height:1.2;display:block;">XYRAA Flavoured Lubricant
+                  below 25 units.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+
+      <!-- User Pill: AC Alexander Crave Store Director -->
+      <div class="admin-user-pill">
+        <div class="admin-avatar">
+          <span>AC</span>
+        </div>
+        <div class="admin-user-meta">
+          <span class="admin-user-name">Alexander Crave</span>
+          <span class="admin-user-role">Store Director</span>
+        </div>
+        <button type="button" (click)="logout()" class="admin-logout-btn" title="Sign Out">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================
+       2. MAIN BODY: SIDEBAR (#FAF7F2 CREAM) + MAIN CONTENT
+       ==================================================== -->
+  <div class="admin-main-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" [class.is-open]="mobileSidebarOpen()">
+      <div class="admin-sidebar-nav">
+        @for (group of navGroups; track group.title) {
+        <div class="admin-nav-group-title">{{ group.title }}</div>
+        @for (item of group.items; track item.id) {
+        <button type="button" class="admin-nav-item" [class.is-active]="activeSection() === item.id"
+          (click)="handleNavClick(item.id)">
+          <span class="admin-nav-icon">
+            <!-- Operations Icons -->
+            @if (item.id === 'overview') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="9" x="3" y="3" rx="1" />
+              <rect width="7" height="5" x="14" y="3" rx="1" />
+              <rect width="7" height="9" x="14" y="12" rx="1" />
+              <rect width="7" height="5" x="3" y="16" rx="1" />
+            </svg>
+            }
+            @if (item.id === 'products') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7.5 4.27 9 5.15" />
+              <path
+                d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+            }
+            @if (item.id === 'orders') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            }
+            <!-- Content Management Icons -->
+            @if (item.id === 'pages') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+            </svg>
+            }
+            @if (item.id === 'reviews') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            }
+            @if (item.id === 'blog') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            }
+            <!-- Lead Management Icons -->
+            @if (item.id === 'distributor-applications') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="m9 15 2 2 4-4" />
+            </svg>
+            }
+            @if (item.id === 'quote-requests') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <path d="M12 11h4" />
+              <path d="M12 16h4" />
+              <path d="M8 11h.01" />
+              <path d="M8 16h.01" />
+            </svg>
+            }
+            @if (item.id === 'contact-inquiries') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            }
+            @if (item.id === 'business-analytics') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+              <polyline points="16 7 22 7 22 13" />
+            </svg>
+            }
+            <!-- User Management Icons -->
+            @if (item.id === 'users') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" y1="8" x2="19" y2="14" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+            }
+            @if (item.id === 'roles-permissions') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            }
+          </span>
+          <span class="admin-nav-text">{{ item.label }}</span>
+        </button>
+        }
+        }
+      </div>
+
+      <!-- Sidebar Footer matching Image 1 -->
+      <div class="admin-sidebar-footer">
+        <div class="admin-system-info">
+          <span class="admin-system-label" style="font-size:11px;font-weight:800;color:#2C2623;display:block;">XYRAA
+            Engine v2.4</span>
+          <span class="admin-system-status"
+            style="font-size:10px;font-weight:700;color:#16a34a;display:flex;align-items:center;gap:4px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#16a34a;display:inline-block;"></span>
+            Discreet Logistics Online
+          </span>
+        </div>
+        <button type="button" class="admin-sidebar-logout-btn" (click)="logout()"
+          style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px 12px;border-radius:9999px;border:1px solid #E6E1DA;background:#FFFFFF;color:#5F0819;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    @if (mobileSidebarOpen()) {
+    <div class="admin-sidebar-backdrop" (click)="mobileSidebarOpen.set(false)"></div>
+    }
+
+    <!-- ====================================================
+         3. MAIN CONTENT AREA
+         ==================================================== -->
+    <main class="admin-content-area"
+      style="padding:28px 36px;background:#FAF7F2;min-height:calc(100vh - 70px);overflow-y:auto;">
+
+      <!-- ====================================================
+           SECTION: OVERVIEW (Replicating Image 1 Pixel for Pixel)
+           ==================================================== -->
+      @if (activeSection() === 'overview') {
+      <div class="admin-view-wrap">
+        <!-- Overview Header -->
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap;">
+          <div>
+            <h1
+              style="font-size:32px;font-weight:800;color:#111827;margin:0;letter-spacing:-0.02em;font-family:var(--font-sans);">
+              Dashboard
+            </h1>
+            <p style="color:#6B7280;font-size:14px;margin:4px 0 0;">
+              Overview of the Nigson Products business
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" (click)="handleNavClick('business-analytics')"
+              style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:12px;border:1px solid #D1D5DB;background:#FFFFFF;color:#374151;font-size:12px;font-weight:600;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export Report
+            </button>
+            <button type="button" (click)="handleNavClick('products'); openEditProductModal()"
+              style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:12px;border:none;background:#5F0819;color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(95,8,25,0.25);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Product
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Nigson KPI Cards Grid (Matching Image 1) -->
+        <div class="nigson-kpi-grid">
+          <!-- 1. TOTAL PRODUCTS -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('products')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">TOTAL PRODUCTS</span>
+              <div class="nigson-kpi-value">18</div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <path d="m7.5 4.27 9 5.15" />
+                <path
+                  d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 2. TOTAL CUSTOMERS -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('orders')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">TOTAL CUSTOMERS</span>
+              <div class="nigson-kpi-value">11</div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3. TOTAL ORDERS -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('orders')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">TOTAL ORDERS</span>
+              <div class="nigson-kpi-value">12</div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 4. INVENTORY UNITS -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('products')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">INVENTORY UNITS</span>
+              <div class="nigson-kpi-value">3,176</div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <path
+                  d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l6 3.43a2 2 0 0 0 2.06 0l6-3.43a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L11 9.49a2 2 0 0 0-2.06 0l-5.97 3.43Z" />
+                <path
+                  d="m12 2 6 3.43a2 2 0 0 1 .97 1.71v3.24a2 2 0 0 1-.97 1.71L12 15.52l-6-3.43A2 2 0 0 1 5.03 10.38V7.14a2 2 0 0 1 .97-1.71L12 2Z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 5. DISTRIBUTOR APPLICATIONS -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('distributor-applications')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">DISTRIBUTOR APPLICATIONS</span>
+              <div>
+                <div class="nigson-kpi-value">10</div>
+                <div class="nigson-kpi-sub">3 pending</div>
+              </div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+                <rect x="6" y="14" width="12" height="8" rx="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 6. QUOTE REQUESTS -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('quote-requests')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">QUOTE REQUESTS</span>
+              <div>
+                <div class="nigson-kpi-value">4</div>
+                <div class="nigson-kpi-sub">1 pending</div>
+              </div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <path d="M12 11h4" />
+                <path d="M12 16h4" />
+                <path d="M8 11h.01" />
+                <path d="M8 16h.01" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 7. CONTACT INQUIRIES -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('contact-inquiries')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">CONTACT INQUIRIES</span>
+              <div>
+                <div class="nigson-kpi-value">8</div>
+                <div class="nigson-kpi-sub">3 new</div>
+              </div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 8. SALES (ALL TIME) -->
+          <div class="nigson-kpi-card" (click)="handleNavClick('business-analytics')">
+            <div class="nigson-kpi-info">
+              <span class="nigson-kpi-label">SALES (ALL TIME)</span>
+              <div class="nigson-kpi-value" style="font-family:var(--font-display, serif);">₦816,500</div>
+            </div>
+            <div class="nigson-kpi-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#5F0819" stroke-width="1.8">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower 2-Column Grid (Recent Customer Orders & Recent Activity) -->
+        <div
+          style="display:grid;grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));gap:24px;margin-bottom:32px;">
+          <!-- Left Card: Recent Customer Orders -->
+          <div
+            style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:18px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;">
+                <div>
+                  <h2
+                    style="font-size:20px;font-weight:700;color:#111827;margin:0 0 4px;font-family:var(--font-display, 'Playfair Display', serif);">
+                    Recent Customer Orders
+                  </h2>
+                  <span style="font-size:12px;color:#8C827A;">
+                    Real-time storefront checkout queue & fulfillment
+                  </span>
+                </div>
+                <button type="button" (click)="handleNavClick('orders')"
+                  style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#5F0819;background:none;border:none;cursor:pointer;">
+                  View all
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                @for (ord of overviewRecentOrders(); track ord.id) {
+                <div (click)="handleNavClick('orders')"
+                  style="background:#FAF7F2;border:1px solid #E6E1DA;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all 0.15s;">
+                  <div>
+                    <div style="font-weight:800;font-size:13.5px;color:#111827;letter-spacing:0.02em;">
+                      {{ ord.id }}
+                    </div>
+                    <div style="font-size:12px;color:#6B7280;margin-top:2px;">
+                      {{ ord.customer }} · {{ ord.date }}
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="font-weight:800;font-size:14px;color:#111827;">
+                      {{ money(ord.total) }}
+                    </span>
+                    <span
+                      style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:9999px;border:1px solid rgba(95,8,25,0.2);background:rgba(95,8,25,0.08);color:#5F0819;"
+                      [style.background]="ord.status === 'Confirmed' ? 'rgba(59,4,15,0.08)' : ord.status === 'Shipped' ? 'rgba(95,8,25,0.12)' : ord.status === 'Processing' ? 'rgba(197,168,128,0.2)' : 'rgba(226,178,159,0.3)'"
+                      [style.color]="ord.status === 'Processing' ? '#8f6a3b' : '#5F0819'">
+                      {{ ord.status }}
+                    </span>
+                  </div>
+                </div>
+                }
+              </div>
+            </div>
+
+            <!-- Card Footer Strip -->
+            <div
+              style="padding-top:16px;margin-top:20px;border-top:1px solid #F0ECE6;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8C827A;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:#10B981;display:inline-block;"></span>
+                <span>Discreet packaging protocol active</span>
+              </div>
+              <span>6 active orders</span>
+            </div>
+          </div>
+
+          <!-- Right Card: Recent Activity -->
+          <div
+            style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:18px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;">
+                <div>
+                  <h2
+                    style="font-size:20px;font-weight:700;color:#111827;margin:0 0 4px;font-family:var(--font-display, 'Playfair Display', serif);">
+                    Recent Activity
+                  </h2>
+                  <span style="font-size:12px;color:#8C827A;">
+                    Live operations log across store, B2B & logistics
+                  </span>
+                </div>
+                <div
+                  style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#5F0819;background:rgba(95,8,25,0.08);border:1px solid rgba(95,8,25,0.2);padding:4px 10px;border-radius:9999px;">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#5F0819;display:inline-block;"></span>
+                  <span>Live Feed</span>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                @for (act of overviewActivities(); track act.id) {
+                <div (click)="handleNavClick(act.section)"
+                  style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:2px 0;">
+                  <span
+                    style="width:7px;height:7px;border-radius:50%;background:#5F0819;flex-shrink:0;margin-top:6px;"></span>
+                  <div>
+                    <p style="font-size:13px;font-weight:700;color:#111827;margin:0;line-height:1.3;">
+                      {{ act.title }}
+                    </p>
+                    <span style="font-size:11.5px;color:#8C827A;margin-top:2px;display:block;">
+                      {{ act.date }}
+                    </span>
+                  </div>
+                </div>
+                }
+              </div>
+            </div>
+
+            <!-- Card Footer Strip -->
+            <div
+              style="padding-top:16px;margin-top:20px;border-top:1px solid #F0ECE6;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8C827A;">
+              <span>Encrypted operational activity feed</span>
+              <button type="button" (click)="handleNavClick('business-analytics')"
+                style="color:#5F0819;font-weight:800;background:none;border:none;cursor:pointer;padding:0;">
+                View Reports →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: CUSTOMER ORDERS (Replicating Image 2)
+           ==================================================== -->
+      @if (activeSection() === 'orders') {
+      <div class="admin-view-wrap">
+        <div
+          style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+          <div>
+            <span
+              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#5F0819;margin-bottom:4px;display:block;">
+              FULFILLMENT & OPERATIONS
+            </span>
+            <h1
+              style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+              Customer Orders
+            </h1>
+            <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+              Track real-time orders, dispatch tracking, customer shipping details, and order lifecycle.
+            </p>
+          </div>
+          <button type="button" (click)="showToast('Exporting Customer Orders (CSV)...')"
+            style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:1px solid #D1D5DB;background:#FFFFFF;color:#374151;font-size:12px;font-weight:700;cursor:pointer;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Export Orders (CSV)
+          </button>
+        </div>
+
+        <!-- Controls: Status Filter Tabs & Search (Matching Image 2) -->
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+          <div
+            style="display:flex;align-items:center;gap:6px;background:#FAF8F5;border:1px solid #E6E1DA;border-radius:8px;padding:4px;flex-wrap:wrap;">
+            @for (st of ['All', 'Confirmed', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled']; track st) {
+            <button type="button" (click)="ordersStatusFilter.set(st)"
+              [style.background]="ordersStatusFilter() === st ? '#5F0819' : 'transparent'"
+              [style.color]="ordersStatusFilter() === st ? '#FFFFFF' : '#4A4440'"
+              style="border:none;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">
+              {{ st }}
+            </button>
+            }
+          </div>
+
+          <div style="position:relative;width:320px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="#8C827A" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input type="text" placeholder="Filter by ID, customer, city..." [value]="ordersSearch()"
+              (input)="ordersSearch.set($any($event.target).value)"
+              style="width:100%;height:36px;padding-left:34px;padding-right:12px;border:1px solid #D1D5DB;border-radius:8px;font-size:12px;background:#FFFFFF;outline:none;" />
+          </div>
+        </div>
+
+        <!-- Orders Table (Matching Image 2) -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+              <thead>
+                <tr
+                  style="background:#FAF7F2;border-bottom:1px solid #E6E1DA;color:#8C827A;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">
+                  <th style="padding:12px 16px;">ORDER ID & DATE</th>
+                  <th style="padding:12px 16px;">CUSTOMER INFO</th>
+                  <th style="padding:12px 16px;">DESTINATION HUB</th>
+                  <th style="padding:12px 16px;">ITEMS OVERVIEW</th>
+                  <th style="padding:12px 16px;">ORDER TOTAL</th>
+                  <th style="padding:12px 16px;">FULFILLMENT</th>
+                  <th style="padding:12px 16px;text-align:right;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ord of filteredOrders(); track ord.id) {
+                <tr style="border-bottom:1px solid #F0ECE6;transition:background 0.15s;">
+                  <!-- Order ID & Date -->
+                  <td style="padding:14px 16px;">
+                    <strong style="color:#111827;font-size:13px;font-weight:800;">{{ ord.id }}</strong>
+                    <span style="display:block;font-size:11px;color:#8C827A;margin-top:2px;">{{ ord.date }}</span>
+                  </td>
+
+                  <!-- Customer Info -->
+                  <td style="padding:14px 16px;">
+                    <strong style="color:#111827;display:block;">{{ ord.customer }}</strong>
+                    <span style="font-size:11px;color:#8C827A;">{{ ord.customerEmail || 'customer@xyraa.com' }}</span>
+                  </td>
+
+                  <!-- Destination Hub -->
+                  <td style="padding:14px 16px;color:#4A4440;font-size:12px;">
+                    {{ ord.location }}
+                  </td>
+
+                  <!-- Items Overview -->
+                  <td style="padding:14px 16px;">
+                    <div style="font-weight:600;color:#111827;">{{ ord.product || 'Personal Lubricant — Original
+                      (100ml)' }}</div>
+                    <span style="font-size:11px;color:#8C827A;">1 SKU(s) · {{ ord.payment || 'Paid (Card)' }}</span>
+                  </td>
+
+                  <!-- Order Total -->
+                  <td style="padding:14px 16px;font-weight:800;color:#111827;font-size:13.5px;">
+                    {{ money(ord.total) }}
+                  </td>
+
+                  <!-- Fulfillment Status & Tracking -->
+                  <td style="padding:14px 16px;">
+                    <span
+                      style="display:inline-block;padding:3px 10px;border-radius:9999px;font-size:11px;font-weight:700;"
+                      [style.background]="ord.status === 'Delivered' ? '#dcfce7' : ord.status === 'Shipped' || ord.status === 'In Transit' ? '#e0e7ff' : ord.status === 'Confirmed' ? '#fee2e2' : '#fef3c7'"
+                      [style.color]="ord.status === 'Delivered' ? '#15803d' : ord.status === 'Shipped' || ord.status === 'In Transit' ? '#4338ca' : ord.status === 'Confirmed' ? '#b91c1c' : '#b45309'">
+                      {{ ord.status }}
+                    </span>
+                    <span style="display:block;font-size:10px;color:#8C827A;font-family:monospace;margin-top:3px;">
+                      {{ ord.trackingNumber || 'XY-EXP-' + ord.id.slice(-5) + '-NG' }}
+                    </span>
+                  </td>
+
+                  <!-- Actions -->
+                  <td style="padding:14px 16px;text-align:right;">
+                    <button type="button" (click)="openDispatchModal(ord)"
+                      style="padding:5px 12px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font-size:11.5px;font-weight:700;cursor:pointer;">
+                      Manage & Dispatch
+                    </button>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: PRODUCTS CATALOG
+           ==================================================== -->
+      @if (['categories', 'payments', 'promotions', 'reports', 'settings', 'customers', 'distributors', 'wholesale'].includes(activeSection())) {
+        <section class="admin-page-placeholder">
+          <div class="admin-section-heading">
+            <div>
+              <span class="admin-eyebrow">ADMINISTRATION</span>
+              <h1>{{ activeSection() === 'categories' ? 'Product Categories' : activeSection() === 'payments' ? 'Payments' : activeSection() === 'promotions' ? 'Promotions' : activeSection() === 'reports' ? 'Reports' : activeSection() === 'settings' ? 'Settings' : activeSection() === 'customers' ? 'Customers' : activeSection() === 'distributors' ? 'Distributors' : 'Wholesale' }}</h1>
+              <p>Manage {{ activeSection() === 'settings' ? 'store configuration and administrator preferences' : 'XYRAA commerce operations and customer records' }} from the admin portal.</p>
+            </div>
+            <button type="button" class="admin-primary-button" (click)="showToast('Section ready for management')">{{ activeSection() === 'reports' ? 'Export report' : 'Create new' }}</button>
+          </div>
+          <div class="admin-placeholder-grid">
+            <article><span class="admin-placeholder-icon">✦</span><strong>{{ activeSection() === 'payments' ? 'Payment health' : 'Active records' }}</strong><b>{{ activeSection() === 'categories' ? '6' : activeSection() === 'customers' ? '248' : activeSection() === 'distributors' ? '18' : '24' }}</b><small>Current store data is synchronized.</small></article>
+            <article><span class="admin-placeholder-icon">↗</span><strong>{{ activeSection() === 'reports' ? 'Revenue overview' : 'Pending actions' }}</strong><b>{{ activeSection() === 'settings' ? '12' : '8' }}</b><small>Review the latest activity and updates.</small></article>
+            <article><span class="admin-placeholder-icon">✓</span><strong>Operational status</strong><b>Healthy</b><small>Discreet fulfillment and secure checkout are active.</small></article>
+          </div>
+          <div class="admin-placeholder-table"><div class="admin-placeholder-table-head"><strong>Recent activity</strong><span>Updated just now</span></div><p>No additional records require attention at this time.</p></div>
+        </section>
+      }
+
+      @if (activeSection() === 'products') {
+      <div class="admin-view-wrap">
+        <div
+          style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+          <div>
+            <span
+              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#5F0819;margin-bottom:4px;display:block;">
+              CATALOG INVENTORY
+            </span>
+            <h1
+              style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+              Products ({{ productsList().length }})
+            </h1>
+            <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+              Manage prices, stock levels, variants and formulas across the XYRAA collection.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" (click)="showToast('Exporting Product Catalog...')"
+              style="padding:8px 16px;border-radius:8px;border:1px solid #D1D5DB;background:#FFFFFF;color:#374151;font-size:12px;font-weight:700;cursor:pointer;">
+              Export Catalog
+            </button>
+            <button type="button" (click)="openEditProductModal()"
+              style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:none;background:#5F0819;color:#FFFFFF;font-size:12px;font-weight:700;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              + Add New Product
+            </button>
+          </div>
+        </div>
+
+        <!-- Category filter & search -->
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            @for (cat of productCategories; track cat) {
+            <button type="button" (click)="productCategoryFilter.set(cat)"
+              [style.background]="productCategoryFilter() === cat ? '#5F0819' : '#FFFFFF'"
+              [style.color]="productCategoryFilter() === cat ? '#FFFFFF' : '#4A4440'"
+              style="border:1px solid #E6E1DA;padding:5px 12px;border-radius:9999px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;">
+              {{ cat }}
+            </button>
+            }
+          </div>
+
+          <div style="position:relative;width:280px;">
+            <input type="text" placeholder="Search products by name, SKU..." [value]="productSearch()"
+              (input)="productSearch.set($any($event.target).value)"
+              style="width:100%;height:36px;padding:0 12px 0 34px;border:1px solid #D1D5DB;border-radius:8px;font-size:12px;background:#FFFFFF;outline:none;" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="#8C827A" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Products Table -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+              <thead>
+                <tr
+                  style="background:#FAF7F2;border-bottom:1px solid #E6E1DA;color:#8C827A;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">
+                  <th style="padding:12px 16px;">PRODUCT</th>
+                  <th style="padding:12px 16px;">CATEGORY</th>
+                  <th style="padding:12px 16px;">SKU</th>
+                  <th style="padding:12px 16px;">PRICE</th>
+                  <th style="padding:12px 16px;">STOCK</th>
+                  <th style="padding:12px 16px;">SALES</th>
+                  <th style="padding:12px 16px;">STATUS</th>
+                  <th style="padding:12px 16px;text-align:right;">ACTION</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of filteredProducts(); track p.slug) {
+                <tr style="border-bottom:1px solid #F0ECE6;">
+                  <td style="padding:14px 16px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                      <div
+                        style="width:40px;height:40px;border-radius:8px;background:#FAF7F2;border:1px solid #E6E1DA;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        @if (p.images && p.images[0]) {
+                        <img [src]="p.images[0]" [alt]="p.name" style="width:100%;height:100%;object-fit:cover;" />
+                        } @else {
+                        <span style="font-size:10px;font-weight:800;color:#5F0819;">XYR</span>
+                        }
+                      </div>
+                      <div>
+                        <strong style="color:#111827;font-size:13px;display:block;">{{ p.name }}</strong>
+                        <small style="color:#8C827A;font-size:11px;">{{ p.size || 'Standard Size' }} · Brand: {{ p.brand
+                          || 'XYRAA' }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding:14px 16px;text-transform:capitalize;color:#4A4440;">
+                    {{ categoryLabel(p.category) }}
+                  </td>
+                  <td style="padding:14px 16px;font-family:monospace;font-size:12px;color:#6B7280;">
+                    {{ p.sku || 'XYR-' + p.slug.slice(0, 6).toUpperCase() }}
+                  </td>
+                  <td style="padding:14px 16px;font-weight:800;color:#111827;">
+                    {{ money(p.price) }}
+                  </td>
+                  <td style="padding:14px 16px;">
+                    <span [style.color]="p.inStock === false || p.stockCount === 0 ? '#dc2626' : '#15803d'"
+                      style="font-weight:700;">
+                      {{ p.inStock === false || p.stockCount === 0 ? 'Out of stock' : (p.stockCount || 96) + ' units' }}
+                    </span>
+                  </td>
+                  <td style="padding:14px 16px;color:#4A4440;">
+                    {{ p.salesCount || 840 }}
+                  </td>
+                  <td style="padding:14px 16px;">
+                    <span
+                      style="display:inline-block;padding:2px 8px;border-radius:9999px;font-size:10.5px;font-weight:700;"
+                      [style.background]="p.inStock === false ? '#fee2e2' : '#dcfce7'"
+                      [style.color]="p.inStock === false ? '#991b1b' : '#166534'">
+                      {{ p.inStock === false ? 'Out of Stock' : 'Active' }}
+                    </span>
+                  </td>
+                  <td style="padding:14px 16px;text-align:right;">
+                    <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">
+                      <button type="button" (click)="openEditProductModal(p)"
+                        style="padding:4px 10px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font-size:11px;font-weight:700;cursor:pointer;">
+                        Edit
+                      </button>
+                      <button type="button" (click)="openViewProductModal(p)"
+                        style="padding:4px 8px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#5F0819;font-size:11px;cursor:pointer;"
+                        title="View product details">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </button>
+                      <button type="button" (click)="deleteProduct(p.slug)"
+                        style="padding:4px 8px;border-radius:6px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-size:11px;cursor:pointer;"
+                        title="Delete product">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2">
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: STORE PAGES CMS
+           ==================================================== -->
+      @if (activeSection() === 'pages') {
+      <div class="admin-view-wrap">
+        <div style="margin-bottom:24px;">
+          <span
+            style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#5F0819;margin-bottom:4px;display:block;">
+            CONTENT SYSTEM
+          </span>
+          <h1
+            style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+            Store Pages CMS
+          </h1>
+          <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+            Manage marketing copies, SEO titles, and layout blocks across store pages.
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:18px;">
+          @for (pg of filteredPages(); track pg.id) {
+          <div
+            style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <div
+                  style="width:36px;height:36px;border-radius:8px;background:rgba(95,8,25,0.08);color:#5F0819;display:flex;align-items:center;justify-content:center;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  </svg>
+                </div>
+                <span
+                  style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">
+                  {{ pg.status }}
+                </span>
+              </div>
+              <h3 style="font-size:16px;font-weight:800;color:#111827;margin:0 0 4px;">{{ pg.title }}</h3>
+              <code
+                style="font-size:11px;color:#5F0819;background:#FAF7F2;padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:12px;">
+                    {{ pg.slug }}
+                  </code>
+              <div style="font-size:11.5px;color:#8C827A;">
+                Last modified: {{ pg.lastModified }} · {{ pg.sectionsCount }} content blocks
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid #F0ECE6;">
+              <button type="button" (click)="selectedPageForEdit.set(pg); showToast('Editing content for ' + pg.title)"
+                style="flex:1;padding:6px 12px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font-size:11.5px;font-weight:700;cursor:pointer;">
+                Edit Page
+              </button>
+              <a [routerLink]="pg.slug" target="_blank"
+                style="padding:6px 12px;border-radius:6px;border:1px solid #E6E1DA;background:#FAF7F2;color:#5F0819;font-size:11.5px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:4px;">
+                View Live
+              </a>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: PRODUCT REVIEWS
+           ==================================================== -->
+      @if (activeSection() === 'reviews') {
+      <div class="admin-view-wrap">
+        <div style="margin-bottom:24px;">
+          <span
+            style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#5F0819;margin-bottom:4px;display:block;">
+            CUSTOMER FEEDBACK
+          </span>
+          <h1
+            style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+            Product Reviews & Ratings
+          </h1>
+          <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+            Moderate customer reviews, verify discreet buyer badges, and monitor satisfaction.
+          </p>
+        </div>
+
+        <!-- Reviews Filter Tabs -->
+        <div style="display:flex;gap:8px;margin-bottom:20px;">
+          @for (f of ['All', 'Pending', 'Approved']; track f) {
+          <button type="button" (click)="reviewsFilter.set(f)"
+            [style.background]="reviewsFilter() === f ? '#5F0819' : '#FFFFFF'"
+            [style.color]="reviewsFilter() === f ? '#FFFFFF' : '#4A4440'"
+            style="border:1px solid #E6E1DA;padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:700;cursor:pointer;">
+            {{ f }}
+          </button>
+          }
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          @for (rev of filteredReviews(); track rev.id) {
+          <div
+            style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div>
+                <strong style="font-size:14px;color:#111827;">{{ rev.customer }}</strong>
+                <span style="font-size:12px;color:#8C827A;margin-left:8px;">on {{ rev.product }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="display:flex;gap:2px;color:#f59e0b;">
+                  @for (star of [1,2,3,4,5]; track star) {
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"
+                    stroke="none">
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  }
+                </div>
+                <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9999px;"
+                  [style.background]="rev.status === 'Approved' ? '#dcfce7' : '#fef3c7'"
+                  [style.color]="rev.status === 'Approved' ? '#166534' : '#b45309'">
+                  {{ rev.status }}
+                </span>
+              </div>
+            </div>
+
+            <p style="font-size:13px;color:#374151;margin:0 0 12px;line-height:1.4;">
+              "{{ rev.comment }}"
+            </p>
+
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #F0ECE6;padding-top:12px;font-size:11.5px;color:#8C827A;">
+              <span>Verified Purchase · {{ rev.date }}</span>
+              <div style="display:flex;gap:8px;">
+                @if (rev.status === 'Pending') {
+                <button type="button" (click)="approveReview(rev.id)"
+                  style="padding:4px 10px;border-radius:6px;border:none;background:#5F0819;color:#FFFFFF;font-size:11px;font-weight:700;cursor:pointer;">
+                  Approve Review
+                </button>
+                }
+                <button type="button" (click)="deleteReview(rev.id)"
+                  style="padding:4px 10px;border-radius:6px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-size:11px;font-weight:700;cursor:pointer;">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: BLOG POSTS (THE JOURNAL CMS)
+           ==================================================== -->
+      @if (activeSection() === 'blog') {
+      <div class="admin-view-wrap">
+        <div
+          style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+          <div>
+            <span
+              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#5F0819;margin-bottom:4px;display:block;">
+              EDITORIAL PUBLISHING
+            </span>
+            <h1
+              style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+              The Journal / Blog CMS
+            </h1>
+            <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+              Educative sexual wellness editorial, medical guides, and intimacy insights.
+            </p>
+          </div>
+          <button type="button" (click)="openArticleModal()"
+            style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:none;background:#5F0819;color:#FFFFFF;font-size:12px;font-weight:700;cursor:pointer;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            + Write New Article
+          </button>
+        </div>
+
+        <!-- Articles Table -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+            <thead>
+              <tr
+                style="background:#FAF7F2;border-bottom:1px solid #E6E1DA;color:#8C827A;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">
+                <th style="padding:12px 16px;">ARTICLE TITLE</th>
+                <th style="padding:12px 16px;">AUTHOR</th>
+                <th style="padding:12px 16px;">CATEGORY</th>
+                <th style="padding:12px 16px;">READ TIME</th>
+                <th style="padding:12px 16px;">STATUS</th>
+                <th style="padding:12px 16px;text-align:right;">ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (art of filteredArticles(); track art.slug) {
+              <tr style="border-bottom:1px solid #F0ECE6;">
+                <td style="padding:14px 16px;">
+                  <strong style="color:#111827;font-size:13px;display:block;">{{ art.title }}</strong>
+                  <span style="font-size:11px;color:#8C827A;">{{ art.excerpt ? art.excerpt.slice(0, 70) : ''
+                    }}...</span>
+                </td>
+                <td style="padding:14px 16px;color:#4A4440;">
+                  {{ art.author || 'Dr. Folake Adebisi' }}
+                </td>
+                <td style="padding:14px 16px;">
+                  <span
+                    style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FAF7F2;border:1px solid #E6E1DA;color:#5F0819;">
+                    {{ art.category }}
+                  </span>
+                </td>
+                <td style="padding:14px 16px;color:#8C827A;font-size:11.5px;">
+                  {{ art.readTime || '4 min read' }}
+                </td>
+                <td style="padding:14px 16px;">
+                  <span
+                    style="display:inline-block;padding:2px 8px;border-radius:9999px;font-size:10.5px;font-weight:700;background:#dcfce7;color:#166534;">
+                    {{ art.status || 'Published' }}
+                  </span>
+                </td>
+                <td style="padding:14px 16px;text-align:right;">
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">
+                    <button type="button" (click)="openArticleModal(art)"
+                      style="padding:4px 10px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font-size:11px;font-weight:700;cursor:pointer;">
+                      Edit
+                    </button>
+                    <button type="button" (click)="deleteArticle(art.slug)"
+                      style="padding:4px 8px;border-radius:6px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-size:11px;cursor:pointer;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: DISTRIBUTOR APPLICATIONS
+           ==================================================== -->
+      @if (activeSection() === 'distributor-applications') {
+      <div class="admin-view-wrap">
+        <div style="margin-bottom:24px;">
+          <h1
+            style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+            Distributor Applications
+          </h1>
+          <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+            Distributor and wholesaler partnership requests
+          </p>
+        </div>
+
+        <!-- 4 Metric Summary Cards -->
+        <div
+          style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:14px;margin-bottom:24px;">
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:18px;">
+            <span
+              style="font-size:10.5px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">TOTAL
+              APPLICATIONS</span>
+            <span style="font-size:28px;font-weight:800;color:#111827;">{{ currentPartnersList().length }}</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:18px;">
+            <span
+              style="font-size:10.5px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">PENDING</span>
+            <span style="font-size:28px;font-weight:800;color:#b45309;">3</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:18px;">
+            <span
+              style="font-size:10.5px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">APPROVED</span>
+            <span style="font-size:28px;font-weight:800;color:#15803d;">{{ partnerTab() === 'distributors' ? 4 : 2
+              }}</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:18px;">
+            <span
+              style="font-size:10.5px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">REJECTED</span>
+            <span style="font-size:28px;font-weight:800;color:#dc2626;">1</span>
+          </div>
+        </div>
+
+        <!-- Dual Tabs: Distributors / Wholesalers -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          <button type="button" (click)="partnerTab.set('distributors')"
+            [style.background]="partnerTab() === 'distributors' ? '#5F0819' : '#FFFFFF'"
+            [style.color]="partnerTab() === 'distributors' ? '#FFFFFF' : '#4A4440'"
+            style="padding:7px 18px;border-radius:9999px;border:1px solid #E6E1DA;font-size:12.5px;font-weight:700;cursor:pointer;">
+            Distributors
+          </button>
+          <button type="button" (click)="partnerTab.set('wholesalers')"
+            [style.background]="partnerTab() === 'wholesalers' ? '#5F0819' : '#FFFFFF'"
+            [style.color]="partnerTab() === 'wholesalers' ? '#FFFFFF' : '#4A4440'"
+            style="padding:7px 18px;border-radius:9999px;border:1px solid #E6E1DA;font-size:12.5px;font-weight:700;cursor:pointer;">
+            Wholesalers
+          </button>
+        </div>
+
+        <!-- Applications Table -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+            <thead>
+              <tr
+                style="background:#FAF7F2;border-bottom:1px solid #E6E1DA;color:#8C827A;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">
+                <th style="padding:12px 16px;">COMPANY / APPLICANT</th>
+                <th style="padding:12px 16px;">TERRITORY & LOCATION</th>
+                <th style="padding:12px 16px;">CATEGORY</th>
+                <th style="padding:12px 16px;">MONTHLY VOLUME</th>
+                <th style="padding:12px 16px;">STATUS</th>
+                <th style="padding:12px 16px;text-align:right;">ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (app of filteredPartnerApplications(); track app.id) {
+              <tr style="border-bottom:1px solid #F0ECE6;">
+                <td style="padding:14px 16px;">
+                  <strong style="color:#111827;font-size:13px;display:block;">{{ app.company }}</strong>
+                  <span style="font-size:11px;color:#8C827A;">{{ app.applicant }} · {{ app.phone }}</span>
+                </td>
+                <td style="padding:14px 16px;">
+                  <strong style="color:#111827;font-size:12px;display:block;">{{ app.location }}</strong>
+                  <span style="font-size:11px;color:#8C827A;">{{ app.territory }}</span>
+                </td>
+                <td style="padding:14px 16px;color:#4A4440;">
+                  {{ app.category }}
+                </td>
+                <td style="padding:14px 16px;font-weight:800;color:#111827;">
+                  {{ app.monthlyVolume }}
+                </td>
+                <td style="padding:14px 16px;">
+                  <span
+                    style="display:inline-block;padding:2px 8px;border-radius:9999px;font-size:10.5px;font-weight:700;"
+                    [style.background]="app.status === 'Approved' ? '#dcfce7' : app.status === 'Rejected' ? '#fee2e2' : '#fef3c7'"
+                    [style.color]="app.status === 'Approved' ? '#166534' : app.status === 'Rejected' ? '#991b1b' : '#b45309'">
+                    {{ app.status }}
+                  </span>
+                </td>
+                <td style="padding:14px 16px;text-align:right;">
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">
+                    <button type="button" (click)="openApplicationModal(app)"
+                      style="padding:4px 10px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font-size:11px;font-weight:700;cursor:pointer;">
+                      Details
+                    </button>
+                    @if (app.status === 'Pending') {
+                    <button type="button" (click)="approveApplication(app)"
+                      style="padding:4px 10px;border-radius:6px;border:none;background:#15803d;color:#FFFFFF;font-size:11px;font-weight:700;cursor:pointer;">
+                      Approve
+                    </button>
+                    <button type="button" (click)="rejectApplication(app)"
+                      style="padding:4px 8px;border-radius:6px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-size:11px;cursor:pointer;">
+                      Reject
+                    </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: QUOTE REQUESTS
+           ==================================================== -->
+      @if (activeSection() === 'quote-requests') {
+      <div class="admin-view-wrap">
+        <div style="margin-bottom:24px;">
+          <h1
+            style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+            Quote Requests
+          </h1>
+          <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+            B2B institutional, clinic, and pharmacy quotation management.
+          </p>
+        </div>
+
+        <!-- Quotes Table -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+            <thead>
+              <tr
+                style="background:#FAF7F2;border-bottom:1px solid #E6E1DA;color:#8C827A;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">
+                <th style="padding:12px 16px;">QUOTE ID</th>
+                <th style="padding:12px 16px;">ORGANIZATION / BUYER</th>
+                <th style="padding:12px 16px;">PRODUCT REQUESTED</th>
+                <th style="padding:12px 16px;">VOLUME</th>
+                <th style="padding:12px 16px;">LOCATION</th>
+                <th style="padding:12px 16px;">STATUS</th>
+                <th style="padding:12px 16px;text-align:right;">ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (q of filteredQuotes(); track q.id) {
+              <tr style="border-bottom:1px solid #F0ECE6;">
+                <td style="padding:14px 16px;font-family:monospace;font-weight:800;color:#5F0819;">
+                  {{ q.id }}
+                </td>
+                <td style="padding:14px 16px;">
+                  <strong style="color:#111827;display:block;">{{ q.company || q.customer }}</strong>
+                  <span style="font-size:11px;color:#8C827A;">{{ q.email }} · {{ q.phone }}</span>
+                </td>
+                <td style="padding:14px 16px;font-weight:600;color:#111827;">
+                  {{ q.product || 'Personal Lubricant — Original' }}
+                </td>
+                <td style="padding:14px 16px;font-weight:800;color:#111827;">
+                  {{ q.qty ? q.qty + ' units' : '500 units' }}
+                </td>
+                <td style="padding:14px 16px;color:#4A4440;">
+                  {{ q.notes || 'Lagos State' }}
+                </td>
+                <td style="padding:14px 16px;">
+                  <span
+                    style="display:inline-block;padding:2px 8px;border-radius:9999px;font-size:10.5px;font-weight:700;"
+                    [style.background]="q.status === 'Quoted' ? '#dcfce7' : q.status === 'Closed' ? '#f3f4f6' : '#fef3c7'"
+                    [style.color]="q.status === 'Quoted' ? '#166534' : q.status === 'Closed' ? '#374151' : '#b45309'">
+                    {{ q.status || 'Pending' }}
+                  </span>
+                </td>
+                <td style="padding:14px 16px;text-align:right;">
+                  <button type="button" (click)="openQuoteModal(q)"
+                    style="padding:5px 12px;border-radius:6px;border:1px solid #5F0819;background:#FAF7F2;color:#5F0819;font-size:11.5px;font-weight:700;cursor:pointer;">
+                    Review & Quote
+                  </button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: CONTACT INQUIRIES
+           ==================================================== -->
+      @if (activeSection() === 'contact-inquiries') {
+      <div class="admin-view-wrap">
+        <div style="margin-bottom:24px;">
+          <h1
+            style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+            Contact Inquiries
+          </h1>
+          <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+            Customer support inquiries, retailer messages, and partnership questions.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          @for (inq of filteredInquiries(); track inq.id) {
+          <div
+            style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
+              <div>
+                <span
+                  style="font-size:11px;font-weight:700;color:#5F0819;background:#FAF7F2;padding:2px 8px;border-radius:4px;border:1px solid #E6E1DA;">
+                  {{ inq.category }}
+                </span>
+                <h3 style="font-size:16px;font-weight:800;color:#111827;margin:6px 0 2px;">{{ inq.subject }}</h3>
+                <span style="font-size:12px;color:#8C827A;">From: <strong>{{ inq.customer }}</strong> ({{ inq.email }} ·
+                  {{ inq.phone }}) · {{ inq.date }}</span>
+              </div>
+              <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:9999px;"
+                [style.background]="inq.status === 'Resolved' ? '#dcfce7' : inq.status === 'In Progress' ? '#e0e7ff' : '#fee2e2'"
+                [style.color]="inq.status === 'Resolved' ? '#166534' : inq.status === 'In Progress' ? '#3730a3' : '#991b1b'">
+                {{ inq.status }}
+              </span>
+            </div>
+
+            <p
+              style="font-size:13px;color:#374151;line-height:1.45;margin:0 0 14px;background:#FAF8F5;padding:12px;border-radius:8px;border:1px solid #F0ECE6;">
+              "{{ inq.message }}"
+            </p>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button type="button" (click)="openReplyModal(inq)"
+                style="padding:6px 14px;border-radius:6px;border:none;background:#5F0819;color:#FFFFFF;font-size:11.5px;font-weight:700;cursor:pointer;">
+                Reply Message
+              </button>
+              <button type="button" (click)="deleteInquiry(inq.id)"
+                style="padding:6px 10px;border-radius:6px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-size:11.5px;cursor:pointer;">
+                Delete
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: BUSINESS ANALYTICS
+           ==================================================== -->
+      @if (activeSection() === 'business-analytics') {
+      <div class="admin-view-wrap">
+        <div
+          style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+          <div>
+            <h1
+              style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+              Business Analytics
+            </h1>
+            <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+              XYRAA nationwide operational performance, sales velocity, and discreet delivery analytics.
+            </p>
+          </div>
+          <div style="display:flex;gap:6px;background:#FFFFFF;border:1px solid #E6E1DA;border-radius:8px;padding:4px;">
+            @for (r of ['7d', '30d', '90d', 'All Time']; track r) {
+            <button type="button" (click)="analyticsRange.set(r)"
+              [style.background]="analyticsRange() === r ? '#5F0819' : 'transparent'"
+              [style.color]="analyticsRange() === r ? '#FFFFFF' : '#4A4440'"
+              style="border:none;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">
+              {{ r }}
+            </button>
+            }
+          </div>
+        </div>
+
+        <!-- 4 Analytics Metric Cards -->
+        <div
+          style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;margin-bottom:24px;">
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;">
+            <span
+              style="font-size:11px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">GROSS
+              REVENUE</span>
+            <span style="font-size:26px;font-weight:800;color:#111827;">₦14,850,000</span>
+            <span style="display:block;font-size:11px;color:#16a34a;font-weight:700;margin-top:4px;">+22.4% vs last
+              period</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;">
+            <span
+              style="font-size:11px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">TOTAL
+              COMPLETED ORDERS</span>
+            <span style="font-size:26px;font-weight:800;color:#111827;">382</span>
+            <span style="display:block;font-size:11px;color:#16a34a;font-weight:700;margin-top:4px;">+16.1% vs last
+              period</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;">
+            <span
+              style="font-size:11px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">AVERAGE
+              ORDER VALUE</span>
+            <span style="font-size:26px;font-weight:800;color:#111827;">₦38,874</span>
+            <span style="display:block;font-size:11px;color:#16a34a;font-weight:700;margin-top:4px;">+5.8%</span>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:14px;padding:20px;">
+            <span
+              style="font-size:11px;font-weight:800;color:#8C827A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">REPEAT
+              BUYER RATE</span>
+            <span style="font-size:26px;font-weight:800;color:#111827;">42.6%</span>
+            <span style="display:block;font-size:11px;color:#16a34a;font-weight:700;margin-top:4px;">+3.1%</span>
+          </div>
+        </div>
+
+        <!-- Regional Distribution & Top Products -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:24px;">
+          <!-- Regional Breakdown -->
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:16px;padding:24px;">
+            <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0 0 16px;">Regional Distribution</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div
+                  style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px;">
+                  <span>Lagos Hub (Victoria Island, Lekki, Ikeja)</span>
+                  <span>₦8,613,000 (58%)</span>
+                </div>
+                <div style="width:100%;height:8px;background:#F0ECE6;border-radius:9999px;overflow:hidden;">
+                  <div style="width:58%;height:100%;background:#5F0819;border-radius:9999px;"></div>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px;">
+                  <span>Abuja Central & FCT</span>
+                  <span>₦3,267,000 (22%)</span>
+                </div>
+                <div style="width:100%;height:8px;background:#F0ECE6;border-radius:9999px;overflow:hidden;">
+                  <div style="width:22%;height:100%;background:#8f6a3b;border-radius:9999px;"></div>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px;">
+                  <span>Port Harcourt & Niger Delta</span>
+                  <span>₦1,782,000 (12%)</span>
+                </div>
+                <div style="width:100%;height:8px;background:#F0ECE6;border-radius:9999px;overflow:hidden;">
+                  <div style="width:12%;height:100%;background:#C5A880;border-radius:9999px;"></div>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px;">
+                  <span>Kano & Northern Hub</span>
+                  <span>₦742,500 (5%)</span>
+                </div>
+                <div style="width:100%;height:8px;background:#F0ECE6;border-radius:9999px;overflow:hidden;">
+                  <div style="width:5%;height:100%;background:#E2B29F;border-radius:9999px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discreet Logistics Metrics -->
+          <div style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:16px;padding:24px;">
+            <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0 0 16px;">Discreet Logistics Protocol Health
+            </h3>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#FAF8F5;border-radius:8px;">
+                <div>
+                  <strong style="font-size:13px;color:#111827;display:block;">On-Time Hub Dispatch</strong>
+                  <span style="font-size:11px;color:#8C827A;">Orders packaged & assigned to rider</span>
+                </div>
+                <span style="font-size:18px;font-weight:800;color:#15803d;">98.4%</span>
+              </div>
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#FAF8F5;border-radius:8px;">
+                <div>
+                  <strong style="font-size:13px;color:#111827;display:block;">Zero Tamper Breach</strong>
+                  <span style="font-size:11px;color:#8C827A;">Unmarked tamper-evident seals intact</span>
+                </div>
+                <span style="font-size:18px;font-weight:800;color:#15803d;">100%</span>
+              </div>
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#FAF8F5;border-radius:8px;">
+                <div>
+                  <strong style="font-size:13px;color:#111827;display:block;">Average Fulfillment Velocity</strong>
+                  <span style="font-size:11px;color:#8C827A;">From Paystack payment to client handoff</span>
+                </div>
+                <span style="font-size:18px;font-weight:800;color:#5F0819;">4.2 hrs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: ADMIN USERS
+           ==================================================== -->
+      @if (activeSection() === 'users') {
+      <div class="admin-view-wrap">
+        <div
+          style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+          <div>
+            <h1
+              style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+              Admin Users
+            </h1>
+            <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+              Manage administrator access, roles, and security permissions.
+            </p>
+          </div>
+          <button type="button" (click)="openUserModal()"
+            style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:none;background:#5F0819;color:#FFFFFF;font-size:12px;font-weight:700;cursor:pointer;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            + Add Admin User
+          </button>
+        </div>
+
+        <!-- Users Table -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+            <thead>
+              <tr
+                style="background:#FAF7F2;border-bottom:1px solid #E6E1DA;color:#8C827A;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">
+                <th style="padding:12px 16px;">ADMINISTRATOR</th>
+                <th style="padding:12px 16px;">EMAIL ADDRESS</th>
+                <th style="padding:12px 16px;">ASSIGNED ROLE</th>
+                <th style="padding:12px 16px;">LAST LOGIN</th>
+                <th style="padding:12px 16px;">STATUS</th>
+                <th style="padding:12px 16px;text-align:right;">ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (u of filteredAdminUsers(); track u.id) {
+              <tr style="border-bottom:1px solid #F0ECE6;">
+                <td style="padding:14px 16px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div
+                      style="width:32px;height:32px;border-radius:50%;background:#E2B29F;color:#3B040F;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;">
+                      {{ u.name.charAt(0) }}
+                    </div>
+                    <strong style="color:#111827;font-size:13px;">{{ u.name }}</strong>
+                  </div>
+                </td>
+                <td style="padding:14px 16px;color:#4A4440;">{{ u.email }}</td>
+                <td style="padding:14px 16px;">
+                  <span
+                    style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:#FAF7F2;border:1px solid #E6E1DA;color:#5F0819;">
+                    {{ u.role }}
+                  </span>
+                </td>
+                <td style="padding:14px 16px;color:#8C827A;font-size:11.5px;">{{ u.lastLogin }}</td>
+                <td style="padding:14px 16px;">
+                  <button type="button" (click)="toggleUserStatus(u.id)"
+                    style="padding:2px 8px;border-radius:9999px;font-size:10.5px;font-weight:700;border:none;cursor:pointer;"
+                    [style.background]="u.status === 'Active' ? '#dcfce7' : '#fee2e2'"
+                    [style.color]="u.status === 'Active' ? '#166534' : '#991b1b'">
+                    {{ u.status }}
+                  </button>
+                </td>
+                <td style="padding:14px 16px;text-align:right;">
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">
+                    <button type="button" (click)="openUserModal(u)"
+                      style="padding:4px 10px;border-radius:6px;border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;font-size:11px;font-weight:700;cursor:pointer;">
+                      Edit
+                    </button>
+                    <button type="button" (click)="deleteUser(u.id)"
+                      style="padding:4px 8px;border-radius:6px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-size:11px;cursor:pointer;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      }
+
+      <!-- ====================================================
+           SECTION: ROLES & PERMISSIONS
+           ==================================================== -->
+      @if (activeSection() === 'roles-permissions') {
+      <div class="admin-view-wrap">
+        <div style="margin-bottom:24px;">
+          <h1
+            style="font-size:28px;font-weight:700;color:#111827;margin:0;font-family:var(--font-display, 'Playfair Display', serif);">
+            Roles & Permissions
+          </h1>
+          <p style="font-size:13px;color:#6B7280;margin:4px 0 0;">
+            Configure access control levels and section visibility across the admin portal.
+          </p>
+        </div>
+
+        <!-- Roles selection pills -->
+        <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+          @for (r of rolesList(); track r.id; let idx = $index) {
+          <button type="button" (click)="selectedRoleIndex.set(idx)"
+            [style.background]="selectedRoleIndex() === idx ? '#5F0819' : '#FFFFFF'"
+            [style.color]="selectedRoleIndex() === idx ? '#FFFFFF' : '#4A4440'"
+            style="padding:8px 18px;border-radius:9999px;border:1px solid #E6E1DA;font-size:12.5px;font-weight:700;cursor:pointer;">
+            {{ r.name }} ({{ r.assignedCount }})
+          </button>
+          }
+        </div>
+
+        <!-- Permission Matrix for Active Role -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E6E1DA;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;border-bottom:1px solid #F0ECE6;padding-bottom:14px;">
+            <div>
+              <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0 0 2px;">
+                Permissions for {{ activeRole().name }}
+              </h3>
+              <span style="font-size:12px;color:#8C827A;">
+                Toggle sections that {{ activeRole().name }} may access in the Admin Portal:
+              </span>
+            </div>
+            <button type="button" (click)="saveRolePermissions()"
+              style="padding:8px 18px;border-radius:8px;border:none;background:#5F0819;color:#FFFFFF;font-size:12px;font-weight:700;cursor:pointer;">
+              Save Changes
+            </button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:14px;">
+            @for (sec of [
+            'Dashboard Overview',
+            'Products',
+            'Orders',
+            'Pages',
+            'Reviews',
+            'Blog Posts',
+            'Distributor Applications',
+            'Quote Requests',
+            'Contact Inquiries',
+            'Business Analytics',
+            'Admin Users',
+            'Roles & Permissions'
+            ]; track sec) {
+            <label
+              style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FAF8F5;border:1px solid #E6E1DA;border-radius:10px;cursor:pointer;">
+              <input type="checkbox" [checked]="activeRole().permissions.includes(sec)" (change)="togglePermission(sec)"
+                style="width:16px;height:16px;accent-color:#5F0819;" />
+              <span style="font-size:12.5px;font-weight:700;color:#111827;">{{ sec }}</span>
+            </label>
+            }
+          </div>
+        </div>
+      </div>
+      }
+
+    </main>
+  </div>
+
+  <!-- ====================================================
+       MODALS: DISPATCH, PRODUCTS, APPLICATIONS, QUOTES, ETC.
+       ==================================================== -->
+
+  <!-- Order Dispatch Modal -->
+  @if (isOrderDispatchModalOpen() && selectedOrder()) {
+  <div
+    style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div
+      style="background:#FFFFFF;border-radius:16px;max-width:540px;width:100%;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0;">Manage Order #{{ selectedOrder()!.id }}</h3>
+        <button type="button" (click)="isOrderDispatchModalOpen.set(false)"
+          style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <div style="font-size:13px;color:#4A4440;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+        <div>Customer: <strong>{{ selectedOrder()!.customer }}</strong> ({{ selectedOrder()!.customerEmail }})</div>
+        <div>Destination: <strong>{{ selectedOrder()!.location }}</strong></div>
+        <div>Items: <strong>{{ selectedOrder()!.product }}</strong></div>
+        <div>Total: <strong style="color:#5F0819;font-size:15px;">{{ money(selectedOrder()!.total) }}</strong></div>
+        <div>Packaging: <span style="color:#16a34a;font-weight:700;">Discreet Tamper-Evident Unmarked Seal</span></div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <label
+          style="display:block;font-size:11px;font-weight:800;color:#8C827A;text-transform:uppercase;margin-bottom:6px;">Update
+          Status:</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          @for (st of ['Confirmed', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Cancelled']; track st) {
+          <button type="button" (click)="updateOrderStatus(selectedOrder()!.id, st)"
+            [style.background]="selectedOrder()!.status === st ? '#5F0819' : '#FAF7F2'"
+            [style.color]="selectedOrder()!.status === st ? '#FFFFFF' : '#4A4440'"
+            style="padding:6px 12px;border-radius:6px;border:1px solid #E6E1DA;font-size:12px;font-weight:700;cursor:pointer;">
+            {{ st }}
+          </button>
+          }
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" (click)="isOrderDispatchModalOpen.set(false)"
+          style="padding:8px 18px;border-radius:8px;background:#5F0819;color:#FFFFFF;border:none;font-weight:700;cursor:pointer;">
+          Close & Save
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Add / Edit Product Modal -->
+  @if (isProductEditModalOpen()) {
+  <div
+    style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div
+      style="background:#FFFFFF;border-radius:16px;max-width:540px;width:100%;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0;">
+          {{ selectedProduct() ? 'Edit Product' : 'Add New Product' }}
+        </h3>
+        <button type="button" (click)="isProductEditModalOpen.set(false)"
+          style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <form (submit)="saveProduct(); $event.preventDefault()" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:700;color:#374151;margin-bottom:4px;">Product
+            Name</label>
+          <input type="text" [(ngModel)]="editingProductForm.name" name="name" required
+            style="width:100%;height:38px;padding:0 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label
+              style="display:block;font-size:11.5px;font-weight:700;color:#374151;margin-bottom:4px;">Category</label>
+            <select [(ngModel)]="editingProductForm.category" name="category"
+              style="width:100%;height:38px;padding:0 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;">
+              <option value="condoms">Condoms & Prophylactics</option>
+              <option value="lubricants">Lubricants & Gels</option>
+              <option value="wellness">Sexual Wellness</option>
+              <option value="feminine">Feminine Care</option>
+              <option value="bundles">Bundles</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;color:#374151;margin-bottom:4px;">Price
+              (₦)</label>
+            <input type="number" [(ngModel)]="editingProductForm.price" name="price" required
+              style="width:100%;height:38px;padding:0 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;color:#374151;margin-bottom:4px;">SKU
+              Code</label>
+            <input type="text" [(ngModel)]="editingProductForm.sku" name="sku"
+              style="width:100%;height:38px;padding:0 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;color:#374151;margin-bottom:4px;">Stock
+              Units</label>
+            <input type="number" [(ngModel)]="editingProductForm.stockCount" name="stockCount"
+              style="width:100%;height:38px;padding:0 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+          <button type="button" (click)="isProductEditModalOpen.set(false)"
+            style="padding:8px 16px;border-radius:8px;border:1px solid #D1D5DB;background:#FFFFFF;font-weight:700;cursor:pointer;">Cancel</button>
+          <button type="submit"
+            style="padding:8px 20px;border-radius:8px;border:none;background:#5F0819;color:#FFFFFF;font-weight:700;cursor:pointer;">Save
+            Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <!-- Distributor Application Details Modal -->
+  @if (selectedApplication()) {
+  <div
+    style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div
+      style="background:#FFFFFF;border-radius:16px;max-width:540px;width:100%;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0;">{{ selectedApplication()!.company }}</h3>
+        <button type="button" (click)="selectedApplication.set(null)"
+          style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <div style="font-size:13px;color:#4A4440;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+        <div>Applicant: <strong>{{ selectedApplication()!.applicant }}</strong></div>
+        <div>Email: <strong>{{ selectedApplication()!.email }}</strong> · Phone: <strong>{{ selectedApplication()!.phone
+            }}</strong></div>
+        <div>Location: <strong>{{ selectedApplication()!.location }} ({{ selectedApplication()!.territory }})</strong>
+        </div>
+        <div>Category: <strong>{{ selectedApplication()!.category }}</strong></div>
+        <div>Estimated Monthly Volume: <strong style="color:#5F0819;font-size:15px;">{{
+            selectedApplication()!.monthlyVolume }}</strong></div>
+        <div>CAC Reg: <code>{{ selectedApplication()!.cac }}</code></div>
+        <div style="background:#FAF8F5;padding:12px;border-radius:8px;border:1px solid #E6E1DA;margin-top:6px;">
+          <span style="font-weight:700;display:block;margin-bottom:4px;font-size:11.5px;color:#8C827A;">Applicant
+            Proposal Notes:</span>
+          "{{ selectedApplication()!.notes }}"
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" (click)="rejectApplication(selectedApplication()!)"
+          style="padding:8px 16px;border-radius:8px;border:1px solid #fee2e2;background:#FFFFFF;color:#dc2626;font-weight:700;cursor:pointer;">Reject</button>
+        <button type="button" (click)="approveApplication(selectedApplication()!)"
+          style="padding:8px 20px;border-radius:8px;border:none;background:#15803d;color:#FFFFFF;font-weight:700;cursor:pointer;">Approve
+          Partnership</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Reply Contact Inquiry Modal -->
+  @if (isReplyModalOpen() && selectedInquiry()) {
+  <div
+    style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div
+      style="background:#FFFFFF;border-radius:16px;max-width:540px;width:100%;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-size:18px;font-weight:800;color:#111827;margin:0;">Reply to {{ selectedInquiry()!.customer }}
+        </h3>
+        <button type="button" (click)="isReplyModalOpen.set(false)"
+          style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <div style="font-size:12px;color:#8C827A;margin-bottom:12px;">Subject: <strong>{{ selectedInquiry()!.subject
+          }}</strong> · Recipient: <strong>{{ selectedInquiry()!.email }}</strong></div>
+      <textarea [(ngModel)]="replyMessageText" rows="6"
+        style="width:100%;padding:12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;outline:none;margin-bottom:16px;"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" (click)="isReplyModalOpen.set(false)"
+          style="padding:8px 16px;border-radius:8px;border:1px solid #D1D5DB;background:#FFFFFF;font-weight:700;cursor:pointer;">Cancel</button>
+        <button type="button" (click)="sendInquiryReply()"
+          style="padding:8px 20px;border-radius:8px;border:none;background:#5F0819;color:#FFFFFF;font-weight:700;cursor:pointer;">Send
+          Reply via Lagos Hub</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Toast Notification Pill -->
+  @if (adminToast()) {
+  <div
+    style="position:fixed;bottom:24px;right:24px;background:#3B040F;color:#FAF7F2;padding:12px 20px;border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,0.25);font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;z-index:999;border:1px solid #E2B29F;animation:fade-in 0.2s;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;"></span>
+    <span>{{ adminToast() }}</span>
+  </div>
+  }
+</div>

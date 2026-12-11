@@ -1,0 +1,209 @@
+<div>
+  @if (product(); as p) {
+    <!-- Breadcrumb -->
+    <div style="background:var(--card);border-bottom:1px solid var(--border);">
+      <div class="wrap" style="padding-block:16px;">
+        <nav style="font-size:12px;color:var(--muted-foreground);display:flex;gap:6px;align-items:center;">
+          <a routerLink="/" style="color:inherit;text-decoration:none;transition:color .15s ease;" class="breadcrumb-link">Home</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <a routerLink="/shop" style="color:inherit;text-decoration:none;transition:color .15s ease;" class="breadcrumb-link">Shop</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <span style="color:var(--foreground);font-weight:600;">{{ p.name }}</span>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding-top:44px;padding-bottom:60px;">
+      <!-- PDP Grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-bottom:64px;">
+
+        <!-- Product Image Gallery -->
+        <div style="position:sticky;top:140px;">
+          <div style="position:relative;border-radius:12px;overflow:hidden;background:var(--muted);aspect-ratio:1;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+            @if (p.badge) {
+              <span class="badge" style="position:absolute;top:16px;left:16px;z-index:2;">{{ p.badge }}</span>
+            }
+            <img [src]="selectedImage() || productImage(p)" [alt]="p.name" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+
+          <!-- Thumbnail strip -->
+          <div style="display:flex;gap:12px;margin-top:16px;">
+            @for (img of gallery(); track img) {
+              <button
+                type="button"
+                (click)="setImage(img)"
+                [style.border-color]="selectedImage() === img ? '#5F0819' : 'var(--border)'"
+                style="width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid;background:var(--muted);cursor:pointer;padding:0;transition:all .15s ease;"
+              >
+                <img [src]="img" [alt]="p.name" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div>
+          <span class="eyebrow">{{ categoryLabel(p.category) }}</span>
+          <h1 style="font-size:clamp(28px,3.5vw,42px);line-height:1.15;margin:12px 0 16px;font-family:var(--font-display);color:var(--foreground);">{{ p.name }}</h1>
+
+          <!-- Rating -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <div style="display:flex;gap:2px;color:#5F0819;">
+              @for (s of [1,2,3,4,5]; track s) {
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              }
+            </div>
+            <span style="font-weight:700;font-size:15px;">{{ p.rating }}</span>
+            <span style="font-size:13px;color:var(--muted-foreground);">({{ p.reviews }} verified reviews)</span>
+          </div>
+
+          <!-- Price -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+            <strong style="font-size:32px;font-weight:700;color:#5F0819;font-family:var(--font-display);">{{ money(p.price) }}</strong>
+            <del style="font-size:18px;color:var(--muted-foreground);">{{ money(p.original) }}</del>
+            <span style="background:rgba(22,163,74,.1);color:#16a34a;font-size:12px;font-weight:700;padding:3px 10px;border-radius:9999px;">
+              In Stock & Verified
+            </span>
+          </div>
+
+          <p style="font-size:15px;line-height:1.7;color:var(--muted-foreground);margin-bottom:28px;">
+            {{ p.descriptor }}. Formulated with pharmaceutical precision and designed for sensual confidence. 100% body-safe and dermatologically verified for gentle everyday intimacy.
+          </p>
+
+          <!-- Actions: Qty + Add to Cart + Wish -->
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:28px;flex-wrap:wrap;">
+            <div class="quantity">
+              <button type="button" class="btn-qty" (click)="decreaseQty()" aria-label="Decrease quantity">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+              </button>
+              <span>{{ qty() }}</span>
+              <button type="button" class="btn-qty" (click)="increaseQty()" aria-label="Increase quantity">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg" style="flex:1;min-width:200px;display:flex;align-items:center;justify-content:center;gap:8px;" (click)="addToCart()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Add to cart — {{ money(p.price * qty()) }}
+            </button>
+
+            <button type="button" class="wish" [class.is-wished]="isWished()" (click)="toggleWish()" [attr.aria-label]="'Save ' + p.name" style="width:48px;height:48px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" [attr.fill]="isWished() ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <div class="product-secondary-actions">
+            <a routerLink="/request-a-quote" [queryParams]="{ product: p.name, slug: p.slug, quantity: qty(), price: p.price, category: p.category }" class="btn btn-outline">Request a quote</a>
+            <a [href]="'https://wa.me/?text=' + encodeURIComponent('Hello XYRAA, I would like to enquire about ' + p.name)" target="_blank" rel="noreferrer" class="btn btn-ghost">WhatsApp</a>
+          </div>
+
+          <!-- Trust Cards -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;">
+            <div style="background:var(--muted);border-radius:8px;padding:14px;text-align:center;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2" style="margin:0 auto 6px;"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <div style="font-size:11px;font-weight:700;">Plain Carton</div>
+              <div style="font-size:10px;color:var(--muted-foreground);">Zero branding outside</div>
+            </div>
+            <div style="background:var(--muted);border-radius:8px;padding:14px;text-align:center;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2" style="margin:0 auto 6px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div style="font-size:11px;font-weight:700;">Secure Escrow</div>
+              <div style="font-size:10px;color:var(--muted-foreground);">256-bit encrypted</div>
+            </div>
+            <div style="background:var(--muted);border-radius:8px;padding:14px;text-align:center;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F0819" stroke-width="2" style="margin:0 auto 6px;"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+              <div style="font-size:11px;font-weight:700;">Fast Dispatch</div>
+              <div style="font-size:10px;color:var(--muted-foreground);">Dispatched in 24h</div>
+            </div>
+          </div>
+
+          <!-- Feature Bullets -->
+          <div style="border-top:1px solid var(--border);padding-top:24px;">
+            <h3 style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:14px;">Key Highlights</h3>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;padding:0;">
+              @for (feat of features; track feat) {
+                <li style="display:flex;align-items:center;gap:10px;font-size:13px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>{{ feat }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="product-information">
+        <div class="product-information-heading"><span class="eyebrow">Product Information</span><h2>Everything you need to know.</h2></div>
+        <div class="product-tabs" role="tablist">
+          <button type="button" [class.active]="activeTab() === 'details'" (click)="setTab('details')">Details</button>
+          <button type="button" [class.active]="activeTab() === 'description'" (click)="setTab('description')">Description</button>
+          <button type="button" [class.active]="activeTab() === 'features'" (click)="setTab('features')">Features</button>
+          <button type="button" [class.active]="activeTab() === 'benefits'" (click)="setTab('benefits')">Benefits</button>
+        </div>
+        <div class="product-tab-panel">
+          @if (activeTab() === 'details') {
+            <div class="product-details-grid"><div><span>Product</span><strong>{{ p.name }}</strong></div><div><span>Category</span><strong>{{ categoryLabel(p.category) }}</strong></div><div><span>Availability</span><strong>In stock and ready to dispatch</strong></div><div><span>Packaging</span><strong>100% plain unmarked outer packaging</strong></div></div>
+          } @else if (activeTab() === 'description') {
+            <p>{{ p.description || p.descriptor }}. Designed for everyday comfort, confidence and discreet personal care.</p>
+          } @else {
+            <ul class="product-feature-list">@for (feature of features; track feature) { <li>✓ {{ feature }}</li> }</ul>
+          }
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      @if (relatedProducts().length > 0) {
+        <div style="border-top:1px solid var(--border);padding-top:56px;">
+          <div class="section-heading" style="margin-bottom:28px;">
+            <div>
+              <span class="eyebrow">Complementary Care</span>
+              <h2 style="font-size:28px;font-family:var(--font-display);margin-top:6px;">You may also like</h2>
+            </div>
+            <a routerLink="/shop" class="btn btn-ghost" style="font-size:12px;color:#5F0819;font-weight:700;">View full collection →</a>
+          </div>
+
+          <div class="product-grid" style="grid-template-columns:repeat(4,1fr);gap:24px;">
+            @for (rp of relatedProducts(); track rp.slug) {
+              <article class="product-card">
+                <div class="product-media">
+                  <a [routerLink]="['/product', rp.slug]" class="product-card-link">
+                    <img [src]="productImage(rp)" [alt]="rp.name" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;" />
+                  </a>
+                </div>
+                <div class="product-info">
+                  <div class="rating">★★★★★ <span>{{ rp.rating }}</span></div>
+                  <a [routerLink]="['/product', rp.slug]" class="product-card-link">
+                    <h3 style="font-size:14px;font-weight:600;margin:6px 0;">{{ rp.name }}</h3>
+                  </a>
+                  <p style="font-size:12px;color:var(--muted-foreground);margin-bottom:10px;">{{ rp.descriptor }}</p>
+                  <div class="price" style="margin-bottom:12px;">
+                    <strong style="color:#5F0819;font-weight:700;">{{ money(rp.price) }}</strong>
+                    <del style="font-size:12px;color:var(--muted-foreground);margin-left:6px;">{{ money(rp.original) }}</del>
+                  </div>
+                  <button type="button" class="btn btn-primary add-button" style="width:100%;font-size:12px;height:36px;" (click)="cartService.addItem(rp.slug, rp.name, rp.price, productImage(rp), rp.category)">
+                    Add to cart
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (notice()) {
+      <div class="notice" role="status">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ notice() }}
+      </div>
+    }
+
+  } @else {
+    <div class="wrap" style="padding:80px 0;text-align:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;color:var(--muted-foreground);"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+      <h3 style="font:28px var(--font-display);margin-bottom:10px;">Product not found</h3>
+      <p style="color:var(--muted-foreground);margin-bottom:24px;">The product you're looking for doesn't exist or may have been removed.</p>
+      <a routerLink="/shop" class="btn btn-primary">Back to Shop</a>
+    </div>
+  }
+</div>

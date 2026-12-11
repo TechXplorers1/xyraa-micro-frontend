@@ -1,0 +1,19 @@
+{
+  "imports": {
+    "@angular/common": "_angular_common.F-U1nnAYQm-dev.js",
+    "@angular/common/http": "_angular_common_http.uoo4O_bduk-dev.js",
+    "@angular/core": "_angular_core.vOHVahfYWz-dev.js",
+    "@angular/core/primitives/di": "_angular_core_primitives_di.CCEdJjIHbS-dev.js",
+    "@angular/core/primitives/signals": "_angular_core_primitives_signals.39oGF1lDMU-dev.js",
+    "@angular/platform-browser": "_angular_platform_browser.w3EWsbR3KI-dev.js",
+    "@angular/router": "_angular_router.p1O8JYTdN3-dev.js",
+    "rxjs": "rxjs.kONUz9y_XT-dev.js",
+    "rxjs/operators": "rxjs_operators.r0h3eZpePw-dev.js",
+    "tslib": "tslib.mDJSA51EKt-dev.js",
+    "@nf-internal/chunk-IN3KVHZS": "chunk-IN3KVHZS.js",
+    "@nf-internal/chunk-P4DPQC75": "chunk-P4DPQC75.js",
+    "@nf-internal/chunk-3XUPZEAD": "chunk-3XUPZEAD.js",
+    "@nf-internal/chunk-75RLSLFM": "chunk-75RLSLFM.js",
+    "@nf-internal/chunk-A62XKP2Y": "chunk-A62XKP2Y.js"
+  }
+}

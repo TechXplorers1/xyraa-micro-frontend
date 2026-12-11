@@ -1,0 +1,105 @@
+<div class="site-shell commerce-page">
+  <main class="wrap cart-page">
+    <span class="eyebrow">Shopping</span>
+    <h1>Your cart</h1>
+
+    @if (getItems().length === 0) {
+      <div class="empty-cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" x2="21" y1="6" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <h2>Your bag is waiting.</h2>
+        <p>Explore premium, discreet care from the XYRAA collection.</p>
+        <a routerLink="/shop" class="btn btn-primary">Continue shopping</a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          @for (item of getItems(); track item.slug) {
+            <article>
+              <a [routerLink]="['/product', item.slug]" class="cart-item-img-link">
+                <img [src]="productImage(item)" [alt]="item.name" />
+              </a>
+              <div class="cart-item-copy">
+                <span class="eyebrow">{{ categoryLabel(item.category || '') }}</span>
+                <a [routerLink]="['/product', item.slug]">
+                  <h2>{{ item.name }}</h2>
+                </a>
+                <strong>{{ money(item.price) }}</strong>
+                <div class="cart-line-actions">
+                  <div class="quantity">
+                    <button type="button" class="btn-qty" (click)="updateQty(item.slug, item.qty - 1)" aria-label="Decrease quantity">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+                    </button>
+                    <span>{{ item.qty }}</span>
+                    <button type="button" class="btn-qty" (click)="updateQty(item.slug, item.qty + 1)" aria-label="Increase quantity">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <button type="button" class="btn-remove" (click)="removeItem(item.slug)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                    Remove
+                  </button>
+                </div>
+              </div>
+              <strong class="line-total">{{ money(item.price * item.qty) }}</strong>
+            </article>
+          }
+
+          <div style="display:flex;justify-content:flex-end;margin-top:1.5rem;">
+            <button type="button" class="btn btn-ghost" (click)="clearCart()" style="font-size:12px;color:var(--muted-foreground);">
+              Clear cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <aside class="order-summary">
+          <h2>Order summary</h2>
+          <dl>
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{{ money(subtotal) }}</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd>{{ shippingLabel }}</dd>
+            </div>
+            <div>
+              <dt>Discount</dt>
+              <dd>—</dd>
+            </div>
+            <div class="summary-total">
+              <dt>Total</dt>
+              <dd>{{ money(subtotal) }}</dd>
+            </div>
+          </dl>
+
+          <a routerLink="/checkout" class="btn btn-primary btn-lg" style="width:100%;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;">
+            Proceed to checkout
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a routerLink="/shop" class="btn btn-ghost" style="width:100%;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:12px;color:var(--muted-foreground);text-decoration:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Continue shopping
+          </a>
+
+          <div class="summary-trust">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 16h6v6h-6zM8 8h6v6H8zM2 2h4v4H2z"/><path d="M22 12V2H12"/></svg>
+              Discreet Delivery
+            </span>
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Secure Checkout
+            </span>
+          </div>
+        </aside>
+      </div>
+    }
+  </main>
+</div>

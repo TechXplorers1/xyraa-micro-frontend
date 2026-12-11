@@ -1,0 +1,11 @@
+{
+  "marketing": "http://localhost:4201/remoteEntry.json",
+  "shop": "http://localhost:4202/remoteEntry.json",
+  "auth": "http://localhost:4203/remoteEntry.json",
+  "account": "http://localhost:4204/remoteEntry.json",
+  "cart": "http://localhost:4205/remoteEntry.json",
+  "checkout": "http://localhost:4206/remoteEntry.json",
+  "journal": "http://localhost:4207/remoteEntry.json",
+  "quote": "http://localhost:4208/remoteEntry.json",
+  "admin": "http://localhost:4209/remoteEntry.json"
+}
